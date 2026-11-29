@@ -107,6 +107,11 @@ MonoBehaviour:
   shotModifier: 0
   itemFlag: 0
   initial_direction: {x: 0, y: 0, z: 0, w: 0}
-  hitEffect_prefab: {fileID: 8961267772553168207, guid: 5766ae38283932046b0126e6356397b2, type: 3}
+  hitEffect_prefab: {fileID: 3835462889935592433, guid: 82005086cebbc0443a95e8bf5422fa88, type: 3}
   gravity: -0.5
   meshRenderer: {fileID: 0}
+  explode: 1
+  explode_radius: 14
+  damage: 125
+  homing_strength: 0.5
+  vertical_homing: 1

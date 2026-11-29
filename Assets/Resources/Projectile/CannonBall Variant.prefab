@@ -102,3 +102,8 @@ MonoBehaviour:
   hitEffect_prefab: {fileID: 8961267772553168207, guid: 5766ae38283932046b0126e6356397b2, type: 3}
   gravity: -0.5
   meshRenderer: {fileID: 0}
+  explode: 0
+  explode_radius: 25
+  damage: 125
+  homing_strength: 0.5
+  vertical_homing: 1

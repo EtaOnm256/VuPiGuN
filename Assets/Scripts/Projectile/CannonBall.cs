@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using System.IO;
 public class CannonBall : Projectile
 {
     public Quaternion initial_direction;
@@ -40,7 +41,7 @@ public class CannonBall : Projectile
     public GameObject hitEffect_prefab;
 
     GameObject[] hitHistory = new GameObject[8];
-    RobotController[] hitHistoryRC = new RobotController[8];
+    RobotController[] hitHistoryRC = new RobotController[32];
 
     int hitHistoryCount = 0;
     int hitHistoryRCCount = 0;
@@ -51,20 +52,21 @@ public class CannonBall : Projectile
 
     public MeshRenderer meshRenderer;
 
-    int damage = 125;
+    [SerializeField] bool explode = false;
+    [SerializeField] float explode_radius = 25.0f;
+
+    [SerializeField] int damage = 125;
+
+    [SerializeField] float homing_strength = 0.5f;
+
     // Update is called once per frame
     protected override void OnFixedUpdate()
     {
         float Gravity_thisFrame = gravity;
         {
-
-
-
-
-
             if (target != null)
             {
-                Vector3 relative = (target.GetCurrentTargetedPosition() - transform.position);
+                Vector3 relative = (target.GetCurrentTargetedPosition() - position);
                 
                 float h = relative.y;
 
@@ -82,20 +84,25 @@ public class CannonBall : Projectile
 
                 float hp = v*t+g * t * t / 2;
 
-                if (hp < h)
-                {
-                    if (shotModifier == Weapon.ShotModifier.BURST2)
-                        Gravity_thisFrame = gravity * 0.5f;
-                    else
-                        Gravity_thisFrame = 0.0f;
-                }
-                else
-                {
-                    if (shotModifier == Weapon.ShotModifier.BURST2)
-                        Gravity_thisFrame = gravity * 1.5f;
-                    else
-                        Gravity_thisFrame = gravity * 2;
-                }
+                /*  if (vertical_homing)
+                  {
+                      if (hp < h)
+                      {
+                          if (shotModifier == Weapon.ShotModifier.BURST2)
+                              Gravity_thisFrame = gravity * 0.5f;
+                          else
+                              Gravity_thisFrame = 0.0f;
+                      }
+                      else
+                      {
+                          if (shotModifier == Weapon.ShotModifier.BURST2)
+                              Gravity_thisFrame = gravity * 1.5f;
+                          else
+                              Gravity_thisFrame = gravity * 2;
+                      }
+                  }*/
+
+                
 
                 Quaternion qDirection = Quaternion.LookRotation(velocity_h, Vector3.up);
 
@@ -103,8 +110,24 @@ public class CannonBall : Projectile
 
                 if (Quaternion.Angle(qDirection, qTarget) < 90.0f)
                 {
-                    Quaternion qDirection_toward = Quaternion.RotateTowards(qDirection, qTarget, shotModifier == Weapon.ShotModifier.BURST2 ? 0.25f : 0.5f);
-                    Quaternion qDirection_fix = Quaternion.Inverse(qDirection)* qDirection_toward;
+                    float pitch_fix;
+                    if (hp < h)
+                    {
+                        if (shotModifier == Weapon.ShotModifier.BURST2)
+                            pitch_fix = -homing_strength / 2.0f;
+                        else
+                            pitch_fix = -homing_strength;
+                    }
+                    else
+                    {
+                        if (shotModifier == Weapon.ShotModifier.BURST2)
+                            pitch_fix = homing_strength / 2.0f;
+                        else
+                            pitch_fix = homing_strength;
+                    }
+
+                    Quaternion qDirection_toward = Quaternion.RotateTowards(qDirection, qTarget, shotModifier == Weapon.ShotModifier.BURST2 ? homing_strength / 2.0f : homing_strength);
+                    Quaternion qDirection_fix = qDirection_toward * Quaternion.AngleAxis(pitch_fix, Vector3.right)* Quaternion.Inverse(qDirection);
 
                     direction = qDirection_fix * direction;
                 }
@@ -112,17 +135,24 @@ public class CannonBall : Projectile
 
                 /*Quaternion qDirection = Quaternion.LookRotation(direction, Vector3.up);
 
-                Quaternion qTarget = Quaternion.LookRotation(target.GetTargetPosition() - transform.position);
+                Quaternion qTarget = Quaternion.LookRotation(target.GetCurrentTargetedPosition() - transform.position);
 
                 if (Quaternion.Angle(qDirection, qTarget) < 90.0f)
                 {
-                    Quaternion qDirection_new = Quaternion.RotateTowards(qDirection, qTarget, 0.5f);
+                    Quaternion qDirection_new = Quaternion.RotateTowards(qDirection, qTarget, homing_strength);
 
-                    Quaternion qDirection_result = Quaternion.RotateTowards(initial_direction, qDirection_new, 10.0f);
+                    Quaternion qDirection_result = Quaternion.RotateTowards(initial_direction, qDirection_new, 360.0f);
 
                     direction = qDirection_result * Vector3.forward;
                 }*/
             }
+
+            Vector3 Velocity = direction * speed;
+
+            Velocity.y += Gravity_thisFrame * Time.deltaTime;
+
+            direction = Velocity.normalized;
+            speed = Velocity.magnitude;
 
             Vector3 origin, goal;
 
@@ -144,13 +174,11 @@ public class CannonBall : Projectile
 
                 hitHistory[hitHistoryCount++] = rayCastHit[i].collider.gameObject;
 
-
-
                 RobotController robotController = rayCastHit[i].collider.gameObject.GetComponentInParent<RobotController>();
 
                 if (robotController != owner || owner == null)
                 {
-                    if (robotController != null)
+                     if (!explode && robotController != null)
                     {
                         if (!robotController.has_hitbox)
                             continue;
@@ -165,23 +193,44 @@ public class CannonBall : Projectile
 
 
                     }
+                    else if(explode)
+                    {
+                        Collider[] explodetHit = new Collider[32];
 
-                    GameObject explode = GameObject.Instantiate(hitEffect_prefab, rayCastHit[i].point, transform.rotation);
+                        int explodenumhit = Physics.OverlapSphereNonAlloc(origin, explode_radius, explodetHit, 1 << 6);
+
+                        hitHistoryRCCount = 0;
+                        System.Array.Fill(hitHistoryRC, null);
+                        for (int j = 0; j < explodenumhit; j++)
+                        {
+                            RobotController robotExplode = explodetHit[j].gameObject.GetComponentInParent<RobotController>();
+
+                            if (robotExplode != null)
+                            {
+                                if (!robotExplode.has_hitbox)
+                                    continue;
+
+                                if (hitHistoryRC.Contains(robotExplode))
+                                    continue;
+
+                                hitHistoryRC[hitHistoryRCCount++] = robotExplode;
+
+                                if (owner == null || robotExplode.team != owner.team)
+                                    robotExplode.TakeDamage(position, robotExplode.GetCenter() - position, damage, RobotController.KnockBackType_Deal.Normal, owner);
+                            }
+                        }
+                    }
+                    GameObject explode_obj = GameObject.Instantiate(hitEffect_prefab, rayCastHit[i].point, transform.rotation);
                     GameObject.Destroy(gameObject);
                     return;
                 }
             }
 
-            Vector3 Velocity = direction * speed;
+        
 
-            Velocity.y += Gravity_thisFrame * Time.deltaTime;
-
-            direction = Velocity.normalized;
-            speed = Velocity.magnitude;
-
-            transform.position += direction * speed;
+            transform.position = goal;
             position = transform.position;
-            transform.rotation = Quaternion.LookRotation(transform.position-start_pos);
+            transform.rotation = Quaternion.LookRotation(direction,Vector3.up);
  
             if (time-- <= 0)
             {
