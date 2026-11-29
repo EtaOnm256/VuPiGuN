@@ -3680,7 +3680,12 @@ public class RobotController : Pausable
                 float b = -2 * v * v / L;
                 float c = 2 * h * v * v / L / L + g;
 
-                float rad = Mathf.Atan((-b - Mathf.Sqrt(b * b - 4 * a * c)) / (2 * a));
+                float rad;
+
+                if (b * b - 4 * a * c > 0.0f)
+                    rad = Mathf.Atan((-b - Mathf.Sqrt(b * b - 4 * a * c)) / (2 * a));
+                else
+                    rad = Mathf.PI / 4.0f;
 
                 relative.y = relative.magnitude * Mathf.Tan(rad);
 
@@ -3744,7 +3749,12 @@ public class RobotController : Pausable
                 float b = -2 * v * v / L;
                 float c = 2 * h * v * v / L / L + g;
 
-                float rad = Mathf.Atan((-b - Mathf.Sqrt(b * b - 4 * a * c)) / (2 * a));
+                float rad;
+
+                if (b * b - 4 * a * c > 0.0f)
+                    rad = Mathf.Atan((-b - Mathf.Sqrt(b * b - 4 * a * c)) / (2 * a));
+                else
+                    rad = Mathf.PI / 4.0f;
 
                 relative.y = relative.magnitude * Mathf.Tan(rad);
 
