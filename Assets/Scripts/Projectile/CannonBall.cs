@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using System.Linq;
 using System.IO;
+using System.Linq;
+using UnityEngine;
+using static RobotController;
 public class CannonBall : Projectile
 {
     public Quaternion initial_direction;
@@ -67,84 +68,37 @@ public class CannonBall : Projectile
             if (target != null)
             {
                 Vector3 relative = (target.GetCurrentTargetedPosition() - position);
-                
+
+
                 float h = relative.y;
 
                 relative.y = 0.0f;
 
-                float l = relative.magnitude;
-                Vector3 velocity_h = direction * speed / Time.deltaTime;
-                float v = velocity_h.y;
+                float v = speed / Time.deltaTime;
 
-                velocity_h.y = 0.0f;
-                
-                float t = l / velocity_h.magnitude;
+                float g = -gravity / Time.deltaTime;
+                float L = relative.magnitude;
 
-                float g = gravity / Time.deltaTime;
+                //float rad = Mathf.Asin(L * g / (v * v))/2;
 
-                float hp = v*t+g * t * t / 2;
+                float a = g;
+                float b = -2 * v * v / L;
+                float c = 2 * h * v * v / L / L + g;
 
-                /*  if (vertical_homing)
-                  {
-                      if (hp < h)
-                      {
-                          if (shotModifier == Weapon.ShotModifier.BURST2)
-                              Gravity_thisFrame = gravity * 0.5f;
-                          else
-                              Gravity_thisFrame = 0.0f;
-                      }
-                      else
-                      {
-                          if (shotModifier == Weapon.ShotModifier.BURST2)
-                              Gravity_thisFrame = gravity * 1.5f;
-                          else
-                              Gravity_thisFrame = gravity * 2;
-                      }
-                  }*/
+                float rad;
 
-                
+                if (b * b - 4 * a * c > 0.0f)
+                    rad = Mathf.Atan((-b - Mathf.Sqrt(b * b - 4 * a * c)) / (2 * a));
+                else
+                    rad = Mathf.PI / 4.0f;
 
-                Quaternion qDirection = Quaternion.LookRotation(velocity_h, Vector3.up);
+                relative.y = relative.magnitude * Mathf.Tan(rad);
 
-                Quaternion qTarget = Quaternion.LookRotation(relative);
+                Quaternion qDirection = Quaternion.LookRotation(direction, Vector3.up);
+                Quaternion qTarget = Quaternion.LookRotation(relative, new Vector3(0.0f, 1.0f, 0.0f));
+                Quaternion qDirection_new = Quaternion.RotateTowards(qDirection, qTarget, homing_strength);
 
-                if (Quaternion.Angle(qDirection, qTarget) < 90.0f)
-                {
-                    float pitch_fix;
-                    if (hp < h)
-                    {
-                        if (shotModifier == Weapon.ShotModifier.BURST2)
-                            pitch_fix = -homing_strength / 2.0f;
-                        else
-                            pitch_fix = -homing_strength;
-                    }
-                    else
-                    {
-                        if (shotModifier == Weapon.ShotModifier.BURST2)
-                            pitch_fix = homing_strength / 2.0f;
-                        else
-                            pitch_fix = homing_strength;
-                    }
-
-                    Quaternion qDirection_toward = Quaternion.RotateTowards(qDirection, qTarget, shotModifier == Weapon.ShotModifier.BURST2 ? homing_strength / 2.0f : homing_strength);
-                    Quaternion qDirection_fix = qDirection_toward * Quaternion.AngleAxis(pitch_fix, Vector3.right)* Quaternion.Inverse(qDirection);
-
-                    direction = qDirection_fix * direction;
-                }
-
-
-                /*Quaternion qDirection = Quaternion.LookRotation(direction, Vector3.up);
-
-                Quaternion qTarget = Quaternion.LookRotation(target.GetCurrentTargetedPosition() - transform.position);
-
-                if (Quaternion.Angle(qDirection, qTarget) < 90.0f)
-                {
-                    Quaternion qDirection_new = Quaternion.RotateTowards(qDirection, qTarget, homing_strength);
-
-                    Quaternion qDirection_result = Quaternion.RotateTowards(initial_direction, qDirection_new, 360.0f);
-
-                    direction = qDirection_result * Vector3.forward;
-                }*/
+                direction = qDirection_new * Vector3.forward;
             }
 
             Vector3 Velocity = direction * speed;
