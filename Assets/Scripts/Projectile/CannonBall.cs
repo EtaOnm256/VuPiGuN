@@ -47,7 +47,7 @@ public class CannonBall : Projectile
     int hitHistoryCount = 0;
     int hitHistoryRCCount = 0;
 
-	int time = 180;
+	int time = 300;
 
     public float gravity = -0.5f;
 
@@ -170,7 +170,7 @@ public class CannonBall : Projectile
                                 hitHistoryRC[hitHistoryRCCount++] = robotExplode;
 
                                 if (owner == null || robotExplode.team != owner.team)
-                                    robotExplode.TakeDamage(position, robotExplode.GetCenter() - position, damage, RobotController.KnockBackType_Deal.Normal, owner);
+                                    robotExplode.TakeDamage(robotExplode.GetCenter(), robotExplode.GetCenter() - position, damage, RobotController.KnockBackType_Deal.Normal, owner);
                             }
                         }
                     }

@@ -78,6 +78,7 @@ public class IntermissionButton : MonoBehaviour
         new ShopItemWeapon{tier=3,name = "ビームマグナム",description="火力を上げたビームライフル。発射後の制動が長い。",price=8500,prefabname="BeamMagnum",type=ShopItemWeapon.Type.Main },
         new ShopItemWeapon{tier=3,name = "ビームサブマシンガン",description="小型化を実現したビーム兵器。追加入力で連射可能。",price=6500,prefabname="BeamMachineGun",type=ShopItemWeapon.Type.Main },
         new ShopItemWeapon{tier=3,name = "バスターライフル",description="高出力のビームを照射する手持ち式の火器。",price=9000,prefabname="BusterRifle",type=ShopItemWeapon.Type.Main },
+        new ShopItemWeapon{tier=3,name = "プラズマランチャー",description="着弾点に爆風を発生させるエネルギー兵器。",price=8000,prefabname="BeamBazooka",type=ShopItemWeapon.Type.Main },
         new ShopItemWeapon{tier=3,name = "アドバンスドドローン",description="サブ武器。運用能力を強化したドローン兵器。ボタン押し続けで追加射出。",price=9000,prefabname="AdvancedDronePlatform",type=ShopItemWeapon.Type.Back },
         new ShopItemWeapon{tier=3,name = "サイバーミサイル",description="サブ武器。予測追尾により高い命中率を持つミサイル兵器。",price=9500,prefabname="CyberMissilePod",type=ShopItemWeapon.Type.Back },
     };

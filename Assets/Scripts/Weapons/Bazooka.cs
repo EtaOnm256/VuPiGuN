@@ -5,7 +5,7 @@ using UnityEngine;
 public class Bazooka : Weapon
 {
     [SerializeField] GameObject missile_prefab;
-    GameObject beamemit_prefab;
+    [SerializeField] GameObject beamemit_prefab;
     [SerializeField] GameObject barrel_origin;
 
     private const int Max_Ammo = 6;
@@ -77,8 +77,6 @@ public class Bazooka : Weapon
     }
     protected override void OnAwake()
     {
-        beamemit_prefab = Resources.Load<GameObject>("Effects/BazookaEmit");
-
         weaponPanelItem.iconImage.sprite = Resources.Load<Sprite>("UI/BeamRifle");
     }
 

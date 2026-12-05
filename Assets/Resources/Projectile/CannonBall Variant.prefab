@@ -106,4 +106,3 @@ MonoBehaviour:
   explode_radius: 25
   damage: 125
   homing_strength: 0.5
-  vertical_homing: 1

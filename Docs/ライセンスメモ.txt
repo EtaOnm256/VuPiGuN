@@ -224,3 +224,9 @@ https://soundeffect-lab.info/sound/anime/mp3/text-impact3.mp3
 
 ショットガン
 https://soundeffect-lab.info/sound/battle/mp3/handgun-firing1.mp3
+
+プラズマ発射
+https://on-jin.com/sound/ag/sbb5274cd/se/g/sen_fa_maho_kougeki02.mp3
+
+プラズマ着弾
+https://on-jin.com/sound/ag/sbb5274cd/se/g/sen_ge_bomsuijou01.mp3

@@ -162,5 +162,6 @@ MonoBehaviour:
   projectile_gravity: 0
   projectile_speed: 0
   missile_prefab: {fileID: 4123693753031922193, guid: 705f27740732dac499cee004374f2da0, type: 3}
+  beamemit_prefab: {fileID: 8961267772553168207, guid: 01b757019a1b7484e8ffee09f5f0bfe1, type: 3}
   barrel_origin: {fileID: 6210641829679589199}
   firePoint: {fileID: 6875354494139067499}
