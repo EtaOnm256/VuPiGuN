@@ -46,7 +46,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1797465536160906034, guid: d2a79054f8566214fafe59f9179657dc, type: 3}
       propertyPath: robotParameter.dualwield_lightweapon
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1830739307550966316, guid: d2a79054f8566214fafe59f9179657dc, type: 3}
       propertyPath: m_Materials.Array.data[0]

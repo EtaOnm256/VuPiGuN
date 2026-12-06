@@ -168,6 +168,10 @@ MonoBehaviour:
   bullet_prefab: {fileID: 6571210301752455124, guid: 64c6e0df19fe59744a52c7a8e6de6751, type: 3}
   solidemit_prefab: {fileID: 8961267772553168207, guid: 6b644f162d26702419def0547af5879e, type: 3}
   barrel_origin: {fileID: 8367825046621263946}
+  bundle: 1
+  disperse: 0
+  disperse_min: 0
   firePoint: {fileID: 5554947236370868887}
   _firing_multiplier: 1
   _aiming_angle_speed: 0.5
+  _twohanded: 1

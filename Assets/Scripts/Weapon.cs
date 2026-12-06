@@ -76,6 +76,10 @@ public class Weapon : Pausable
     {
         get { return false; }
     }
+    virtual public bool twohanded
+    {
+        get { return false; }
+    }
 
     //virtual public bool rapid
     //{

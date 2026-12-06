@@ -321,8 +321,9 @@ public class RobotController : Pausable
             bool rightWeapon_heavy = rightWeapon == null ? false : rightWeapon.heavy;
             bool Sword_twohanded = Sword == null ? false : Sword.twohanded;
             bool dualwielding = rightWeapon == null ? false : rightWeapon.dualwielded;
+            bool twohanded = rightWeapon == null ? false : rightWeapon.twohanded;
 
-            return rightWeapon_heavy || robotParameter.dualwield_lightweapon || Sword_twohanded || carrying_weapon || gatling || dualwielding;
+            return rightWeapon_heavy || robotParameter.dualwield_lightweapon || Sword_twohanded || carrying_weapon || gatling || dualwielding || twohanded;
         }
     }
 

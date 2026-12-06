@@ -49,6 +49,13 @@ public class SolidRifle : Weapon
     {
         get { return _aiming_angle_speed; }
     }
+
+    [SerializeField] bool _twohanded = false;
+    override public bool twohanded
+    {
+        get { return _twohanded; }
+    }
+
     public override int energy
     {
         set
