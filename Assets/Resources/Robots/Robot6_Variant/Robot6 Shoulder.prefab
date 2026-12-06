@@ -63,7 +63,7 @@ PrefabInstance:
     - target: {fileID: 6968257580246755548, guid: e0a0ca7dcb0506b40b3eca51f889a977, type: 3}
       propertyPath: robotParameter.rweapon_prefab
       value: 
-      objectReference: {fileID: 1903653137889698358, guid: a8e7bf5086b908942955b848c6795198, type: 3}
+      objectReference: {fileID: 1780285801183902076, guid: 5f3206100b7ee4c47a436b3eeaf91afa, type: 3}
     - target: {fileID: 6968257580246755548, guid: e0a0ca7dcb0506b40b3eca51f889a977, type: 3}
       propertyPath: robotParameter.subweapon_prefab
       value: 

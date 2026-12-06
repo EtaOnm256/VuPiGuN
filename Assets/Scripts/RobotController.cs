@@ -546,8 +546,6 @@ public class RobotController : Pausable
 
     public SubState_Slash subState_Slash;
 
-    bool strongdown = false;
-
     public enum StepDirection
     {
         FORWARD, LEFT, BACKWARD, RIGHT,
@@ -834,7 +832,6 @@ public class RobotController : Pausable
                         knockbackdir.y = 1.0f;
                         _speed = 0.0f;
                         _verticalVelocity = robotParameter.KnockbackSpeed*1.0f;
-                        strongdown = true;
                     }
                     else
                     {
@@ -846,13 +843,11 @@ public class RobotController : Pausable
                         {
                             _speed = robotParameter.KnockbackSpeed;
                             _verticalVelocity = 0;
-                            strongdown = true;
                         }
                         else
                         {
                             _speed = robotParameter.KnockbackSpeed / 2;
                             _verticalVelocity = 0.0f;
-                            strongdown = false;
                         }
                     }
 
@@ -4431,10 +4426,7 @@ public class RobotController : Pausable
                                         upperBodyState = UpperBodyState.GETUP;
                                         _animator.Play(_animIDGetup, 0, 0);
 
-                                        if (strongdown)
-                                            intend_animator_speed = 0.5f;
-                                        else
-                                            intend_animator_speed = 1.0f;
+                                        intend_animator_speed = 0.5f;
 
                                         event_getup = false;
                                         origin = transform.position.y;
