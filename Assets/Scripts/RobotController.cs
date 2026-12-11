@@ -2361,7 +2361,7 @@ public class RobotController : Pausable
 
         if (Target_Robot != null)
         {
-            if (aiming_factor < aiming_begin_aiming_factor_current || robotParameter.itemFlag.HasFlag(ItemFlag.TrackingSystem))
+            if (aiming_factor < aiming_begin_aiming_factor_current)
             {
                 virtual_targeting_position_forUI = Target_Robot.GetCurrentTargetedPosition();
 
@@ -2373,7 +2373,14 @@ public class RobotController : Pausable
                 Vector3 a = virtual_targeting_position_forUI - GetCenter();
                 Vector3 b = Target_Robot.GetCurrentTargetedPosition() - GetCenter();
 
-                if (Vector3.Angle(a, b) < aiming_angle_speed_current)
+                float angle = Vector3.Angle(a, b);
+
+                float aiming_angle_speed_effective = aiming_angle_speed_current;
+
+                if (robotParameter.itemFlag.HasFlag(ItemFlag.TrackingSystem))
+                    aiming_angle_speed_effective += angle * 0.10f;
+
+                if (angle < aiming_angle_speed_effective)
                 {
                     //if (is_player)
                     //    uIController_Overlay.aim_fixed = true;
@@ -2385,7 +2392,7 @@ public class RobotController : Pausable
                     //if (is_player)
                     //    uIController_Overlay.aim_fixed = false;
 
-                    virtual_targeting_position_forUI = GetCenter() + Vector3.RotateTowards(a, b, aiming_angle_speed_current * Mathf.Deg2Rad, float.MaxValue);
+                    virtual_targeting_position_forUI = GetCenter() + Vector3.RotateTowards(a, b, aiming_angle_speed_effective * Mathf.Deg2Rad, float.MaxValue);
                 }
             }
 
@@ -2699,8 +2706,6 @@ public class RobotController : Pausable
         bool rightWeapon_trigger_thisframe = false;
         bool shoulderWeapon_trigger_thisframe = false;
 
-        //float aiming_begin_aiming_factor_current = 0.0f;
-        //float aiming_angle_speed_current = 0.0f;
         bool current_aiming = false;
         bool tracking_current = false;
 
@@ -3440,7 +3445,7 @@ public class RobotController : Pausable
                 }
 
 
-                if (aiming_factor < aiming_begin_aiming_factor_current || robotParameter.itemFlag.HasFlag(ItemFlag.TrackingSystem))
+                if (aiming_factor < aiming_begin_aiming_factor_current)
                 {
                     virtual_targeting_position_forBody = GetFinalTargetingPosition(Target_Robot, using_weapon);
 
@@ -3452,7 +3457,14 @@ public class RobotController : Pausable
                     Vector3 a = virtual_targeting_position_forBody - GetCenter();
                     Vector3 b = GetFinalTargetingPosition(Target_Robot, using_weapon) - GetCenter();
 
-                    if (Vector3.Angle(a, b) < aiming_angle_speed_current)
+                    float angle = Vector3.Angle(a, b);
+
+                    float aiming_angle_speed_effective = aiming_angle_speed_current;
+
+                    if (robotParameter.itemFlag.HasFlag(ItemFlag.TrackingSystem))
+                        aiming_angle_speed_effective += angle * 0.10f;
+
+                    if (angle < aiming_angle_speed_effective)
                     {
                         //if (is_player)
                         //    uIController_Overlay.aim_fixed = true;
@@ -3464,7 +3476,7 @@ public class RobotController : Pausable
                         //if (is_player)
                         //    uIController_Overlay.aim_fixed = false;
 
-                        virtual_targeting_position_forBody = GetCenter() + Vector3.RotateTowards(a, b, aiming_angle_speed_current * Mathf.Deg2Rad, float.MaxValue);
+                        virtual_targeting_position_forBody = GetCenter() + Vector3.RotateTowards(a, b, aiming_angle_speed_effective * Mathf.Deg2Rad, float.MaxValue);
                     }
                 }
             }
