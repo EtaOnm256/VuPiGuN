@@ -61,9 +61,11 @@ public class SMGBullet : Projectile
     [SerializeField] float homing_strength = 0.3f;
     [SerializeField] float homing_limit = 3.0f;
 
-    int time = 120;
+    [SerializeField] int time = 120;
 
     [SerializeField] RobotController.KnockBackType_Deal knockBackType = RobotController.KnockBackType_Deal.None;
+
+    [SerializeField] float deaccelerate = 0.0f;
 
     // Update is called once per frame
     protected override void OnFixedUpdate()
@@ -173,7 +175,7 @@ public class SMGBullet : Projectile
         {
             Vector3 view_dir = (lineRenderer.GetPosition(positionCount - 1) - start_pos).normalized;
 
-            if ((lineRenderer.GetPosition(positionCount - 1) - lineRenderer.GetPosition(0)).magnitude <= speed)
+            if (speed <= 0.0f || (lineRenderer.GetPosition(positionCount - 1) - lineRenderer.GetPosition(0)).magnitude <= speed)
             {
                 GameObject.Destroy(gameObject);
             }
@@ -189,6 +191,8 @@ public class SMGBullet : Projectile
         {
             lineRenderer.SetPosition(i, lineRenderer.GetPosition(0)+ (lineRenderer.GetPosition(positionCount - 1)- lineRenderer.GetPosition(0))*i/(positionCount-i));
         }
+
+        speed -= deaccelerate;
 
         first = false;
     }

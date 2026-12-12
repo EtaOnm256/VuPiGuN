@@ -161,7 +161,7 @@ MonoBehaviour:
   trajectory: 0
   projectile_gravity: 0
   projectile_speed: 0
-  bullet_prefab: {fileID: 6571210301752455124, guid: cd47dd9a601304249a1dce99a8237e53, type: 3}
+  bullet_prefab: {fileID: 6571210301752455124, guid: e0f3ac66d5ae5634b8c73bc7ad9a8b31, type: 3}
   solidemit_prefab: {fileID: 8961267772553168207, guid: 14ae2ba922bc0e84582d18067f2b7f28, type: 3}
   barrel_origin: {fileID: 1725372109986425744}
   bundle: 12
@@ -170,3 +170,4 @@ MonoBehaviour:
   firePoint: {fileID: 620882316291440941}
   _firing_multiplier: 1.3
   _aiming_angle_speed: 1.5
+  _twohanded: 0

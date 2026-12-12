@@ -25,13 +25,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6571210301752455124}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &-3320835075645777373
 LineRenderer:
@@ -134,6 +134,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
+      m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
@@ -166,13 +167,15 @@ MonoBehaviour:
   dead: 0
   owner: {fileID: 0}
   trajectory: 0
+  shotModifier: 0
   itemFlag: 0
   lineRenderer: {fileID: -3320835075645777373}
   initial_direction: {x: 0, y: 0, z: 0, w: 0}
   MaxLength: 3
-  shotModifier: 0
-  damage: 10
+  damage: 5
   hitEffect_prefab: {fileID: 8961267772553168207, guid: 80c20339338365c4595d643272ed4cef, type: 3}
   homing_strength: 0.3
   homing_limit: 3
+  time: 30
   knockBackType: 8
+  deaccelerate: 0.015

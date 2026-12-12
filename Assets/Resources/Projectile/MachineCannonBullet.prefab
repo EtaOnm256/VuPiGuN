@@ -167,13 +167,15 @@ MonoBehaviour:
   dead: 0
   owner: {fileID: 0}
   trajectory: 0
+  shotModifier: 0
   itemFlag: 0
   lineRenderer: {fileID: -3320835075645777373}
   initial_direction: {x: 0, y: 0, z: 0, w: 0}
   MaxLength: 5
-  shotModifier: 0
   damage: 18
   hitEffect_prefab: {fileID: 8961267772553168207, guid: 76b2e55ac3645d54b9346566f4299ace, type: 3}
   homing_strength: 0.75
   homing_limit: 7.5
+  time: 120
   knockBackType: 7
+  deaccelerate: 0
