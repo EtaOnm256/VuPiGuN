@@ -2377,8 +2377,10 @@ public class RobotController : Pausable
 
                 float aiming_angle_speed_effective = aiming_angle_speed_current;
 
+                aiming_angle_speed_effective += angle * 0.05f;
+
                 if (robotParameter.itemFlag.HasFlag(ItemFlag.TrackingSystem))
-                    aiming_angle_speed_effective += angle * 0.10f;
+                    aiming_angle_speed_effective *= 2.0f;
 
                 if (angle < aiming_angle_speed_effective)
                 {
@@ -3461,8 +3463,10 @@ public class RobotController : Pausable
 
                     float aiming_angle_speed_effective = aiming_angle_speed_current;
 
+                    aiming_angle_speed_effective += angle * 0.05f;
+
                     if (robotParameter.itemFlag.HasFlag(ItemFlag.TrackingSystem))
-                        aiming_angle_speed_effective += angle * 0.10f;
+                        aiming_angle_speed_effective *= 2.0f;
 
                     if (angle < aiming_angle_speed_effective)
                     {
