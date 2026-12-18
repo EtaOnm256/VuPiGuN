@@ -201,6 +201,10 @@ PrefabInstance:
       propertyPath: thrusters.Array.data[1]
       value: 
       objectReference: {fileID: 294073070310815893}
+    - target: {fileID: 8480790362381077383, guid: 6b8ac32cc2acfe34d85479014534d652, type: 3}
+      propertyPath: robotParameter.BoostRegen
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8888740295090582448, guid: 6b8ac32cc2acfe34d85479014534d652, type: 3}
       propertyPath: m_IsActive
       value: 0

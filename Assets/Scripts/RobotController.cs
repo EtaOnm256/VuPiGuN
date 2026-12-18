@@ -1323,9 +1323,9 @@ public class RobotController : Pausable
     private void RegenBoost()
     {
         if (robotParameter.itemFlag.HasFlag(ItemFlag.NextDrive))
-            boost = Math.Min(boost + 24, robotParameter.Boost_Max);
+            boost = Math.Min(boost + robotParameter.BoostRegen*2, robotParameter.Boost_Max);
         else
-            boost = Math.Min(boost + 12, robotParameter.Boost_Max);
+            boost = Math.Min(boost + robotParameter.BoostRegen, robotParameter.Boost_Max);
     }
 
     public static float DistanceToLine(Ray ray, Vector3 point)
@@ -7322,6 +7322,7 @@ public class RobotController : Pausable
         public int MaxHP = 500;
         public int Boost_Max = 200;
         public int BoostRegenDelay = 15;
+        public int BoostRegen = 12;
 
         public float MoveSpeed = 2.0f;
         public float StepSpeed = 5.335f;
