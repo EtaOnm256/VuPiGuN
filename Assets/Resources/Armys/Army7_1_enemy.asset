@@ -13,34 +13,35 @@ MonoBehaviour:
   m_Name: Army7_1_enemy
   m_EditorClassIdentifier: 
   spawns:
-  - variant: {fileID: 6331699288866075929, guid: f5836f8f32ca0c442a10e79e3c8797c1, type: 3}
+  - variant: {fileID: 8589122929336895303, guid: 9457971abf4ea754ebf9db98d961b926, type: 3}
     squadCount: 2
     loop: 0
     burst: 0
     boss: 0
-  - variant: {fileID: 6331699288866075929, guid: f5836f8f32ca0c442a10e79e3c8797c1, type: 3}
+  - variant: {fileID: 8589122929336895303, guid: 9457971abf4ea754ebf9db98d961b926, type: 3}
     squadCount: 2
     loop: 0
     burst: 0
     boss: 0
-  - variant: {fileID: 6331699288866075929, guid: f5836f8f32ca0c442a10e79e3c8797c1, type: 3}
+  - variant: {fileID: 8589122929336895303, guid: 9457971abf4ea754ebf9db98d961b926, type: 3}
     squadCount: 2
     loop: 0
     burst: 0
     boss: 0
-  - variant: {fileID: 6331699288866075929, guid: 088c97f64ed8b8f40838a5c1e09d8c5f, type: 3}
+  - variant: {fileID: 8589122929336895303, guid: 85afc948c6039454cb968bc7f80a1128, type: 3}
     squadCount: 2
     loop: 0
     burst: 1
     boss: 1
-  - variant: {fileID: 6331699288866075929, guid: f5836f8f32ca0c442a10e79e3c8797c1, type: 3}
+  - variant: {fileID: 8589122929336895303, guid: 9457971abf4ea754ebf9db98d961b926, type: 3}
     squadCount: 2
     loop: 1
     burst: 0
     boss: 0
-  - variant: {fileID: 6331699288866075929, guid: f5836f8f32ca0c442a10e79e3c8797c1, type: 3}
+  - variant: {fileID: 8589122929336895303, guid: 9457971abf4ea754ebf9db98d961b926, type: 3}
     squadCount: 2
     loop: 0
     burst: 0
     boss: 0
+  groups: []
   power: 1750
