@@ -223,12 +223,14 @@ public class Missile : Projectile
 
     public override void OnPause()
     {
-        boostEmitter.paused = true;
+        if (boostEmitter != null)
+            boostEmitter.paused = true;
     }
 
     public override void OnUnpause()
     {
-        boostEmitter.paused = false;
+        if (boostEmitter != null)
+            boostEmitter.paused = false;
     }
 
     private void OnDestroy()

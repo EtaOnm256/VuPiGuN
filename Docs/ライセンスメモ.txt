@@ -230,3 +230,6 @@ https://on-jin.com/sound/ag/sbb5274cd/se/g/sen_fa_maho_kougeki02.mp3
 
 プラズマ着弾
 https://on-jin.com/sound/ag/sbb5274cd/se/g/sen_ge_bomsuijou01.mp3
+
+ソリッドライフル改訂
+https://on-jin.com/sound/ag/sf2080f53f/se/g/sen_ge_gun17.mp3
