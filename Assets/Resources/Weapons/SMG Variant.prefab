@@ -171,7 +171,7 @@ MonoBehaviour:
   Max_Ammo: 30
   Reload_Time: 12
   firePoint: {fileID: 8217520916323313477}
-  MaxMagazine: 5
+  MaxMagazine: 6
   fire_interval: 4
   _fire_followthrough: 30
   barrel_origin: {fileID: 1191585114736190082}
@@ -179,3 +179,5 @@ MonoBehaviour:
   rotary_barrel: {fileID: 0}
   _gatling: 0
   _firing_multiplier: 2
+  _aiming_angle_speed: 1.5
+  _firing_angle: 100

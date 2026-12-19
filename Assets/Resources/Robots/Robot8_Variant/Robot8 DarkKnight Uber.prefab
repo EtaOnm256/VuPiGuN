@@ -5,7 +5,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 2
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -9183789355960881932, guid: 01561f26efed72f4595d9a52ce0fbea6, type: 3}
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2737446823111496146, guid: 01561f26efed72f4595d9a52ce0fbea6, type: 3}
       propertyPath: robotParameter.itemFlag
-      value: 19524563
+      value: 19491795
       objectReference: {fileID: 0}
     - target: {fileID: 2737446823111496146, guid: 01561f26efed72f4595d9a52ce0fbea6, type: 3}
       propertyPath: robotParameter.lweapon_prefab
@@ -97,5 +97,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8659736691718161653, guid: 5c9277cb3b3721843a74fe313180e848, type: 3}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01561f26efed72f4595d9a52ce0fbea6, type: 3}
