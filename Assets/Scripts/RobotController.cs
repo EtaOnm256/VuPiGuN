@@ -5732,8 +5732,8 @@ public class RobotController : Pausable
 
                         Vector3 backBlackDir_Horizontal = new Vector3(backBlastDir.x, 0.0f, backBlastDir.z);
 
-                        currentHorizontalSpeed_X += 30.0f * backBlackDir_Horizontal.x;
-                        currentHorizontalSpeed_Z += 30.0f * backBlackDir_Horizontal.z;
+                        currentHorizontalSpeed_X += 20.0f * backBlackDir_Horizontal.x;
+                        currentHorizontalSpeed_Z += 20.0f * backBlackDir_Horizontal.z;
 
                         backblast_processed = true;
                     }

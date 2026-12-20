@@ -163,7 +163,7 @@ MonoBehaviour:
   direction: {x: 0, y: 0, z: 0}
   position: {x: 0, y: 0, z: 0}
   target: {fileID: 0}
-  speed: 1.4
+  speed: 1.6
   dead: 0
   owner: {fileID: 0}
   trajectory: 0
@@ -176,4 +176,6 @@ MonoBehaviour:
   hitEffect_prefab: {fileID: 8961267772553168207, guid: 76b2e55ac3645d54b9346566f4299ace, type: 3}
   homing_strength: 0.25
   homing_limit: 2.5
+  time: 120
   knockBackType: 7
+  deaccelerate: 0
