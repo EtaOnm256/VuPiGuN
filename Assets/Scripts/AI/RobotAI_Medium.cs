@@ -437,7 +437,7 @@ public class RobotAI_Medium : RobotAI_Base
 
                                     if(Vector3.Dot(stepMove_horizon,rel) < Mathf.Cos(45.0f*Mathf.Deg2Rad))
                                     {
-                                        if (robotController.lowerBodyState == RobotController.LowerBodyState.DASH && prev_sprint)
+                                        if (robotController.lowerBodyState == RobotController.LowerBodyState.AIRDASH && prev_sprint)
                                             sprint = false;
                                     }
 

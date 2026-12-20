@@ -3464,6 +3464,7 @@ MonoBehaviour:
     MaxHP: 650
     Boost_Max: 500
     BoostRegenDelay: 15
+    BoostRegen: 12
     MoveSpeed: 15
     StepSpeed: 30
     AirDashSpeed: 30
@@ -3473,7 +3474,9 @@ MonoBehaviour:
     JumpSpeed: 1
     RotateSpeed: 4
     DashRotateSpeed: 1
-    AirDashRotateSpeed: 10
+    GroundDashRotateSpeed: 2
+    RotateBefAirDashSpeed: 10
+    RotateBefGroundDashSpeed: 15
     AirMoveSpeed: 8
     SpeedChangeRate: 10
     Gravity: -60

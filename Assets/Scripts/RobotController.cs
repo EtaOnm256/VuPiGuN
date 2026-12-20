@@ -20,6 +20,7 @@ using static UIController_Overlay;
 using static UnityEditor.PlayerSettings;
 using UnityEngine.XR;
 using UnityEditor.Experimental.GraphView;
+using UnityEngine.UI.Extensions.Tweens;
 
 
 
@@ -448,7 +449,7 @@ public class RobotController : Pausable
     public bool event_acceptnextslash = false;
 
     bool backblast_processed = false;
-
+    bool groundboost_ground = false;
     public enum UpperBodyState
     {
         STAND,
@@ -482,7 +483,9 @@ public class RobotController : Pausable
         AIRFIRE,
         STEP,
         STEPGROUND,
-        DASH,
+        GROUNDDASH,
+        GROUNDROTATE,
+        AIRDASH,
         AIRROTATE,
         KNOCKBACK,
         DOWN,
@@ -560,7 +563,6 @@ public class RobotController : Pausable
 
     public StepDirection stepDirection; //AIから参照するので
     StepMotion stepMotion;
-    bool ground_boost_now = false;
     bool extreme_slide_now = false;
     public UpperBodyState upperBodyState = RobotController.UpperBodyState.STAND;
     public LowerBodyState lowerBodyState = RobotController.LowerBodyState.STAND;
@@ -2203,7 +2205,7 @@ public class RobotController : Pausable
         switch (lowerBodyState)
         {
             case LowerBodyState.AIR:
-            case LowerBodyState.DASH:
+            case LowerBodyState.AIRDASH:
             case LowerBodyState.AIRROTATE:
                 if (Grounded)
                 {
@@ -2274,6 +2276,8 @@ public class RobotController : Pausable
             case LowerBodyState.STAND:
             case LowerBodyState.WALK:
             case LowerBodyState.STEP:
+            case LowerBodyState.GROUNDDASH:
+            case LowerBodyState.GROUNDROTATE:
                 if (!Grounded)
                 {
                     TransitLowerBodyState(LowerBodyState.AIR);
@@ -2848,10 +2852,7 @@ public class RobotController : Pausable
                                     upperBodyState = UpperBodyState.FIRE;
                                     if (lowerBodyState == LowerBodyState.ROLLINGFIRE)
                                     {
-                                        if (ground_boost_now)
-                                            TransitLowerBodyState(LowerBodyState.FIRE);
-                                        else
-                                            TransitLowerBodyState(LowerBodyState.STAND);
+                                        TransitLowerBodyState(LowerBodyState.STAND);
                                     }
                                     else // lowerBodyState == LowerBodyState.AIRROLLINGFIRE
                                         TransitLowerBodyState(LowerBodyState.AIR);
@@ -2899,10 +2900,6 @@ public class RobotController : Pausable
                             }
                             else if (lowerBodyState == LowerBodyState.GROUND_FIRE)
                                 TransitLowerBodyState(LowerBodyState.GROUND);
-                            else if (lowerBodyState == LowerBodyState.FIRE && ground_boost_now)
-                            {
-                                TransitLowerBodyState(LowerBodyState.STEPGROUND);
-                            }
                             else if (lowerBodyState == LowerBodyState.FIRE || lowerBodyState == LowerBodyState.ROLLINGFIRE)
                             {
                                 TransitLowerBodyState(LowerBodyState.STAND);
@@ -2999,8 +2996,6 @@ public class RobotController : Pausable
                             }
                             else if (lowerBodyState == LowerBodyState.GROUND_SUBFIRE)
                                 TransitLowerBodyState(LowerBodyState.GROUND);
-                            else if (lowerBodyState == LowerBodyState.SUBFIRE && ground_boost_now)
-                                TransitLowerBodyState(LowerBodyState.STEPGROUND);
                             else
                                 TransitLowerBodyState(LowerBodyState.STAND);
 
@@ -3187,8 +3182,6 @@ public class RobotController : Pausable
                             }
                             else if (lowerBodyState == LowerBodyState.GROUND_HEAVYFIRE)
                                 TransitLowerBodyState(LowerBodyState.GROUND);
-                            else if (lowerBodyState == LowerBodyState.HEAVYFIRE && ground_boost_now)
-                                TransitLowerBodyState(LowerBodyState.STEPGROUND);
                             else if (lowerBodyState == LowerBodyState.HEAVYFIRE)
                                 TransitLowerBodyState(LowerBodyState.STAND);
 
@@ -3833,8 +3826,9 @@ public class RobotController : Pausable
             {
                 case LowerBodyState.STAND:
                 case LowerBodyState.WALK:
+                case LowerBodyState.GROUNDDASH:
                 case LowerBodyState.AIR:
-                case LowerBodyState.DASH:
+                case LowerBodyState.AIRDASH:
                     {
 
                         if (lowerBodyState != LowerBodyState.AIR || _input.jump) //自由落下以外
@@ -3842,8 +3836,10 @@ public class RobotController : Pausable
                             // set target speed based on move speed, sprint speed and if sprint is pressed
                             if (lowerBodyState == LowerBodyState.AIR)
                                 targetSpeed = robotParameter.AirMoveSpeed;
-                            else if (lowerBodyState == LowerBodyState.DASH)
+                            else if (lowerBodyState == LowerBodyState.AIRDASH)
                                 targetSpeed = robotParameter.AirDashSpeed;
+                            else if (lowerBodyState == LowerBodyState.GROUNDDASH)
+                                targetSpeed = robotParameter.StepSpeed;
                             else
                                 targetSpeed = robotParameter.MoveSpeed;
 
@@ -3851,7 +3847,7 @@ public class RobotController : Pausable
 
                             // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
                             // if there is no input, set the target speed to 0
-                            if (_input.move == Vector2.zero && lowerBodyState != LowerBodyState.DASH)
+                            if (_input.move == Vector2.zero && lowerBodyState != LowerBodyState.AIRDASH)
                             {
                                 targetSpeed = 0.0f;
 
@@ -3878,7 +3874,7 @@ public class RobotController : Pausable
                                 // creates curved result rather than a linear one giving a more organic speed change
                                 // note T in Lerp is clamped, so we don't need to clamp our speed
 
-                                if(lowerBodyState == LowerBodyState.DASH && currentHorizontalSpeed > targetSpeed + speedOffset
+                                if(lowerBodyState == LowerBodyState.AIRDASH && currentHorizontalSpeed > targetSpeed + speedOffset
                                     && robotParameter.itemFlag.HasFlag(ItemFlag.AgileBooster))
                                     _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude,
                                                 Time.deltaTime * robotParameter.SpeedChangeRate*0.25f);
@@ -3908,7 +3904,13 @@ public class RobotController : Pausable
                                 //float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
                                 //    RotationSmoothTime);
 
-                                float rotation = Mathf.MoveTowardsAngle(transform.eulerAngles.y, _targetRotation, lowerBodyState == LowerBodyState.DASH ? robotParameter.DashRotateSpeed : robotParameter.RotateSpeed);
+                                float rotateSpeed;
+
+                                if (lowerBodyState == LowerBodyState.AIRDASH) rotateSpeed = robotParameter.DashRotateSpeed;
+                                else if (lowerBodyState == LowerBodyState.GROUNDDASH) rotateSpeed = robotParameter.GroundDashRotateSpeed;
+                                else rotateSpeed = robotParameter.RotateSpeed;
+
+                                float rotation = Mathf.MoveTowardsAngle(transform.eulerAngles.y, _targetRotation, rotateSpeed);
 
                                 // rotate to face input direction relative to camera position
                                 transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
@@ -3955,9 +3957,16 @@ public class RobotController : Pausable
                                     TransitLowerBodyState(LowerBodyState.STAND);
                                 }
                                 break;
+                            case LowerBodyState.GROUNDDASH:
+                                if (!ConsumeBoost(3) || _input.move == Vector2.zero)
+                                {
+                                    TransitLowerBodyState(LowerBodyState.GROUND);
+                                }
+                                boosting = true;
+                                break;
                         }
 
-                        if (lowerBodyState == LowerBodyState.STAND || lowerBodyState == LowerBodyState.WALK)
+                        if (lowerBodyState == LowerBodyState.STAND || lowerBodyState == LowerBodyState.WALK || lowerBodyState == LowerBodyState.GROUNDDASH)
                         {
 
 
@@ -3970,11 +3979,13 @@ public class RobotController : Pausable
                             }
                             else
                             {
-                                AcceptStep(false);
+                                if(lowerBodyState != LowerBodyState.GROUNDDASH)
+                                    AcceptStep(false);
 
                             }
 
-                            regen_boost_now = true;
+                            if (lowerBodyState != LowerBodyState.GROUNDDASH)
+                                regen_boost_now = true;
                         }
 
                         if (lowerBodyState == LowerBodyState.AIR)
@@ -4010,7 +4021,7 @@ public class RobotController : Pausable
                             }
                             _animator.SetFloat(_animIDVerticalSpeed, _verticalVelocity);
                         }
-                        else if (lowerBodyState == LowerBodyState.DASH)
+                        else if (lowerBodyState == LowerBodyState.AIRDASH)
                         {
                             _verticalVelocity = 0.0f;
 
@@ -4061,7 +4072,7 @@ public class RobotController : Pausable
                                 AcceptDash(false);
                         }
                         
-                        if(lowerBodyState != LowerBodyState.DASH)
+                        if(lowerBodyState != LowerBodyState.AIRDASH)
                             JumpAndGravity();
 
                         GroundedCheck();
@@ -4097,7 +4108,7 @@ public class RobotController : Pausable
 
                         // 滑り撃ちのときは、LowerBodyMove()末尾の別個処理でやってる
                         if (!backblast_processed &&
-                            !( (robotParameter.itemFlag.HasFlag(ItemFlag.Hovercraft) || ground_boost_now) && (lowerBodyState == LowerBodyState.HEAVYFIRE || lowerBodyState == LowerBodyState.ROLLINGHEAVYFIRE
+                            !( (robotParameter.itemFlag.HasFlag(ItemFlag.Hovercraft)) && (lowerBodyState == LowerBodyState.HEAVYFIRE || lowerBodyState == LowerBodyState.ROLLINGHEAVYFIRE
                             || lowerBodyState == LowerBodyState.STEADYHEAVYFIRE)))
                         {
                             if (lowerBodyState == LowerBodyState.AIRHEAVYFIRE || lowerBodyState == LowerBodyState.HEAVYFIRE
@@ -4249,8 +4260,7 @@ public class RobotController : Pausable
                         if (lowerBodyState == LowerBodyState.FIRE || lowerBodyState == LowerBodyState.SUBFIRE || lowerBodyState == LowerBodyState.HEAVYFIRE
                             || lowerBodyState == LowerBodyState.ROLLINGFIRE || lowerBodyState == LowerBodyState.ROLLINGHEAVYFIRE)
                         {
-                            if(!ground_boost_now)
-                                regen_boost_now = true;
+                            regen_boost_now = true;
                         }
 
                         if (lowerBodyState == LowerBodyState.AIRFIRE || lowerBodyState == LowerBodyState.AIRHEAVYFIRE || lowerBodyState == LowerBodyState.AIRSUBFIRE
@@ -4482,6 +4492,7 @@ public class RobotController : Pausable
                         break;
                     }
                 case LowerBodyState.AIRROTATE:
+                case LowerBodyState.GROUNDROTATE:
                     {
                         _verticalVelocity = 0.0f;
                         _speed = 0.0f;
@@ -4504,7 +4515,16 @@ public class RobotController : Pausable
                         {
                             _targetRotation = transform.eulerAngles.y;
                         }*/
-                        float rotation = Mathf.MoveTowardsAngle(transform.eulerAngles.y, _targetRotation, robotParameter.itemFlag.HasFlag(ItemFlag.NextDrive) ? 360.0f : robotParameter.AirDashRotateSpeed);
+                        float rotatespeed;
+
+                        if (robotParameter.itemFlag.HasFlag(ItemFlag.NextDrive))
+                            rotatespeed = 360.0f;
+                        else if(lowerBodyState == LowerBodyState.AIRROTATE)
+                            rotatespeed = robotParameter.RotateBefAirDashSpeed;
+                        else
+                            rotatespeed = robotParameter.RotateBefGroundDashSpeed;
+
+                        float rotation = Mathf.MoveTowardsAngle(transform.eulerAngles.y, _targetRotation, rotatespeed);
 
                         // rotate to face input direction relative to camera position
                         transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
@@ -4514,19 +4534,29 @@ public class RobotController : Pausable
 
                         if (degree < robotParameter.RotateSpeed && degree > -robotParameter.RotateSpeed)
                         {
-                            lowerBodyState = LowerBodyState.DASH;
-                            _animator.CrossFadeInFixedTime(_animIDDash, 0.25f, 0);
-                            event_dashed = false;
-
-                            if (robotParameter.itemFlag.HasFlag(ItemFlag.AgileBooster))
+                            if (lowerBodyState == LowerBodyState.AIRROTATE)
                             {
-                                _speed = robotParameter.AirDashSpeed * 2;
+                                lowerBodyState = LowerBodyState.AIRDASH;
+                                _animator.CrossFadeInFixedTime(_animIDDash, 0.25f, 0);
+                                event_dashed = false;
+
+                                if (robotParameter.itemFlag.HasFlag(ItemFlag.AgileBooster))
+                                {
+                                    _speed = robotParameter.AirDashSpeed * 2;
+                                }
+                                //旧エアロジャマー
+                                //if (robotParameter.itemFlag.HasFlag(ItemFlag.AeroJammer))
+                                //{
+                                //    StartMirage(10);
+                                //}
                             }
-                            //旧エアロジャマー
-                            //if (robotParameter.itemFlag.HasFlag(ItemFlag.AeroJammer))
-                            //{
-                            //    StartMirage(10);
-                            //}
+                            else
+                            {
+                                TransitLowerBodyState(LowerBodyState.GROUNDDASH);
+                            }
+
+                            
+                          
                         }
                     }
                     break;
@@ -4539,7 +4569,7 @@ public class RobotController : Pausable
                         float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
                         float speedChangeRate_thisTime;
 
-                        if (extreme_slide_now && !ground_boost_now)
+                        if (extreme_slide_now)
                         {
                             //targetSpeed = Mathf.Lerp(0.0f, robotParameter.StepSpeed, ((float)stepremain) / robotParameter.StepLimit);
                             targetSpeed = 0.0f;
@@ -4588,16 +4618,24 @@ public class RobotController : Pausable
 
                             bool stop = false;
 
-                            if (!_input.sprint && !_input.sprint_once && !(extreme_slide_now && !ground_boost_now))
+                            if (!_input.sprint && !_input.sprint_once && !(extreme_slide_now))
                                 stop = true;
                             else
                             {
                                 if (stepremain <= 0)
                                 {
-                                    if (robotParameter.itemFlag.HasFlag(ItemFlag.GroundBoost) && ConsumeBoost(4))
+                                    if (upperBodyState == UpperBodyState.STAND && robotParameter.itemFlag.HasFlag(ItemFlag.GroundBoost) && ConsumeBoost(4))
                                     {
-                                        ground_boost_now = true;
-                                        boosting = true;
+                                        float degree = Mathf.DeltaAngle(transform.eulerAngles.y, GetStepTargetDegree());
+
+                                        if (degree < robotParameter.RotateSpeed && degree > -robotParameter.RotateSpeed)
+                                        {
+                                            TransitLowerBodyState(LowerBodyState.GROUNDDASH);
+                                        }
+                                        else
+                                        {
+                                            TransitLowerBodyState(LowerBodyState.GROUNDROTATE);
+                                        }
                                     }
                                     else
                                         stop = true;
@@ -4610,60 +4648,6 @@ public class RobotController : Pausable
                             {
                                 if (robotParameter.itemFlag.HasFlag(ItemFlag.ExtremeSlide) && !prev_sprint)
                                     AcceptStep(true);
-
-                                if (ground_boost_now)
-                                {
-                                    // normalise input direction
-                                    Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
-
-                                    if (inputDirection != Vector3.zero)
-                                    {
-                                        StepDirection stepDirection_old = stepDirection;
-
-                                        stepDirection = determineStepDirection(inputDirection);
-
-                                        if (stepDirection != stepDirection_old)
-                                        {
-                                            float steptargetdegree = degreeFromStepDirection(stepDirection) + _cinemachineTargetYaw;
-                                            float stepmotiondegree = Mathf.Repeat(steptargetdegree - transform.eulerAngles.y + 180.0f, 360.0f) - 180.0f;
-
-                                            if (stepmotiondegree <= 46.0f && stepmotiondegree >= -46.0f)
-                                                stepMotion = StepMotion.FORWARD;
-                                            else if (stepmotiondegree > -134.0f && stepmotiondegree < -46.0f)
-                                                stepMotion = StepMotion.LEFT;
-                                            else if (stepmotiondegree < 134.0f && stepmotiondegree > 46.0f)
-                                                stepMotion = StepMotion.RIGHT;
-                                            else// if (stepmotiondegree >= 135.0f || stepmotiondegree <= -135.0f)
-                                                stepMotion = StepMotion.BACKWARD;
-
-                                            //event_stepbegin = false;
-                                            //event_stepped = false;
-
-                                            switch (stepMotion)
-                                            {
-                                                case StepMotion.LEFT:
-                                                    _animator.CrossFadeInFixedTime(_animIDStep_Left, 0.25f, 0);
-                                                    steptargetrotation = steptargetdegree + 90.0f;
-                                                    break;
-                                                case StepMotion.BACKWARD:
-                                                    _animator.CrossFadeInFixedTime(_animIDStep_Back, 0.25f, 0);
-                                                    steptargetrotation = steptargetdegree + 180.0f;
-                                                    break;
-                                                case StepMotion.RIGHT:
-                                                    _animator.CrossFadeInFixedTime(_animIDStep_Right, 0.25f, 0);
-                                                    steptargetrotation = steptargetdegree - 90.0f;
-                                                    break;
-                                                default:
-                                                    //case StepMotion.FORWARD:
-                                                    _animator.CrossFadeInFixedTime(_animIDStep_Front, 0.25f, 0);
-                                                    steptargetrotation = steptargetdegree;
-                                                    break;
-                                            }
-
-                                            //transform.rotation = Quaternion.Euler(0.0f, steptargetrotation, 0.0f); ;
-                                        }
-                                    }
-                                }
                             }
                         }
                     }
@@ -5492,36 +5476,9 @@ public class RobotController : Pausable
 
                 float stepangle = 0.0f;
 
-                float steptargetdegree;
+                float steptargetdegree = GetStepTargetDegree();
 
-                switch (stepDirection)
-                {
-                    case StepDirection.LEFT:
-                        steptargetdegree = _cinemachineTargetYaw - 90.0f;
-                        break;
-                    case StepDirection.RIGHT:
-                        steptargetdegree = _cinemachineTargetYaw + 90.0f;
-                        break;
-                    case StepDirection.BACKWARD:
-                        steptargetdegree = _cinemachineTargetYaw + 180.0f;
-                        break;
-                    case StepDirection.FORWARD:
-                        steptargetdegree = _cinemachineTargetYaw;
-                        break;
-                    case StepDirection.FORWARD_LEFT:
-                        steptargetdegree = _cinemachineTargetYaw - 45.0f;
-                        break;
-                    case StepDirection.FORWARD_RIGHT:
-                        steptargetdegree = _cinemachineTargetYaw + 45.0f;
-                        break;
-                    case StepDirection.BACKWARD_LEFT:
-                        steptargetdegree = _cinemachineTargetYaw - 135.0f;
-                        break;
-                    //case StepDirection.BACKWARD_RIGHT:
-                    default:
-                        steptargetdegree = _cinemachineTargetYaw + 135.0f;
-                        break;
-                }
+              
 
                 switch (stepMotion)
                 {
@@ -5546,7 +5503,7 @@ public class RobotController : Pausable
                 targetDirection = Quaternion.Euler(0.0f, transform.eulerAngles.y + stepangle, 0.0f) * Vector3.forward;
 
                 if(lowerBodyState == LowerBodyState.STEP)
-                    transform.rotation = Quaternion.Euler(0.0f, Mathf.MoveTowardsAngle(transform.eulerAngles.y, steptargetrotation, ground_boost_now ? robotParameter.DashRotateSpeed : robotParameter.RotateSpeed), 0.0f);
+                    transform.rotation = Quaternion.Euler(0.0f, Mathf.MoveTowardsAngle(transform.eulerAngles.y, steptargetrotation, robotParameter.RotateSpeed), 0.0f);
 
                 // move the player
                 MoveAccordingTerrain(targetDirection.normalized * (_speed * Time.deltaTime) +
@@ -5668,10 +5625,8 @@ public class RobotController : Pausable
             }
             else if (
                 (robotParameter.itemFlag.HasFlag(ItemFlag.Hovercraft) &&
-                (lowerBodyState == LowerBodyState.STEPGROUND || lowerBodyState == LowerBodyState.SUBFIRE || lowerBodyState == LowerBodyState.FIRE
+                ( (lowerBodyState == LowerBodyState.GROUND && groundboost_ground) || lowerBodyState == LowerBodyState.STEPGROUND || lowerBodyState == LowerBodyState.SUBFIRE || lowerBodyState == LowerBodyState.FIRE
                 || lowerBodyState == LowerBodyState.HEAVYFIRE || lowerBodyState == LowerBodyState.STEADYHEAVYFIRE))
-                ||
-                (ground_boost_now && (lowerBodyState == LowerBodyState.SUBFIRE || lowerBodyState == LowerBodyState.FIRE || lowerBodyState == LowerBodyState.HEAVYFIRE))
                 )
             {
 
@@ -5681,8 +5636,6 @@ public class RobotController : Pausable
 
                 float brakefactor = 0.10f;
 
-                if (ground_boost_now)
-                    brakefactor = 0.05f;
 
                 // a reference to the players current horizontal velocity
                 float currentHorizontalSpeed_X = _controller.velocity.x;
@@ -5724,7 +5677,7 @@ public class RobotController : Pausable
                     currentHorizontalSpeed_Z = targetSpeed;
                 }
 
-                if ((lowerBodyState == LowerBodyState.HEAVYFIRE || lowerBodyState == LowerBodyState.ROLLINGHEAVYFIRE || lowerBodyState == LowerBodyState.STEADYHEAVYFIRE) && !ground_boost_now)
+                if (lowerBodyState == LowerBodyState.HEAVYFIRE || lowerBodyState == LowerBodyState.ROLLINGHEAVYFIRE || lowerBodyState == LowerBodyState.STEADYHEAVYFIRE)
                 {
                     if (!backblast_processed)
                     {
@@ -5909,7 +5862,7 @@ public class RobotController : Pausable
             intend_animator_speed = 1.0f;
         }
 
-        if (newState != LowerBodyState.DASH)
+        if (newState != LowerBodyState.AIRDASH)
         {
             nextdrive = false;
         }
@@ -5927,11 +5880,14 @@ public class RobotController : Pausable
             transform.rotation = Quaternion.Euler(0.0f, transform.eulerAngles.y, 0.0f);
         }
 
+        if (lowerBodyState == LowerBodyState.GROUND)
+            groundboost_ground = false;
+
         switch (newState)
         {
             case LowerBodyState.AIR:
 
-                if (lowerBodyState == LowerBodyState.DASH)
+                if (lowerBodyState == LowerBodyState.AIRDASH)
                     _animator.CrossFadeInFixedTime(_animIDAir, 0.25f, 0);
                 else
                     _animator.CrossFadeInFixedTime(_animIDAir, 0.5f, 0);
@@ -5986,6 +5942,9 @@ public class RobotController : Pausable
                     }
                 }
 
+                if (lowerBodyState == LowerBodyState.GROUNDDASH)
+                    groundboost_ground = true;
+
                 break;
             case LowerBodyState.JumpSlash_Ground:
                 _animator.Play(Sword.slashMotionInfo[SubState_Slash.JumpSlash_Ground]._animID[0], 0, 0);
@@ -5997,6 +5956,7 @@ public class RobotController : Pausable
                     case LowerBodyState.FIRE:
                         break;
                     case LowerBodyState.WALK:
+                    case LowerBodyState.GROUNDDASH:
                         _animator.CrossFadeInFixedTime(_animIDStand, 0.5f, 0);
                         break;
                     case LowerBodyState.GROUND:
@@ -6027,6 +5987,11 @@ public class RobotController : Pausable
                         break;
                 }
                 break;
+            case LowerBodyState.GROUNDDASH:
+                _animator.CrossFadeInFixedTime(_animIDSubFire, 0.25f, 0);
+                _animator.CrossFadeInFixedTime(ChooseDualwieldStandMotion(), 0.5f, 2);
+                break;
+
         }
 
         lowerBodyState = newState;
@@ -6093,7 +6058,6 @@ public class RobotController : Pausable
         event_stepped = false;
         event_stepbegin = false;
         lowerBodyState = LowerBodyState.STEP;
-        ground_boost_now = false;
 
         // normalise input direction
         Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
@@ -6152,6 +6116,41 @@ public class RobotController : Pausable
 
         StartMirage(10);
     }
+
+    private float GetStepTargetDegree()
+    {
+        float steptargetdegree;
+        switch (stepDirection)
+        {
+            case StepDirection.LEFT:
+                steptargetdegree = _cinemachineTargetYaw - 90.0f;
+                break;
+            case StepDirection.RIGHT:
+                steptargetdegree = _cinemachineTargetYaw + 90.0f;
+                break;
+            case StepDirection.BACKWARD:
+                steptargetdegree = _cinemachineTargetYaw + 180.0f;
+                break;
+            case StepDirection.FORWARD:
+                steptargetdegree = _cinemachineTargetYaw;
+                break;
+            case StepDirection.FORWARD_LEFT:
+                steptargetdegree = _cinemachineTargetYaw - 45.0f;
+                break;
+            case StepDirection.FORWARD_RIGHT:
+                steptargetdegree = _cinemachineTargetYaw + 45.0f;
+                break;
+            case StepDirection.BACKWARD_LEFT:
+                steptargetdegree = _cinemachineTargetYaw - 135.0f;
+                break;
+            //case StepDirection.BACKWARD_RIGHT:
+            default:
+                steptargetdegree = _cinemachineTargetYaw + 135.0f;
+                break;
+        }
+        return steptargetdegree;
+    }
+
     private void JumpAndGravity()
     {
         if (Grounded)
@@ -6430,10 +6429,7 @@ public class RobotController : Pausable
 
             //_input.subfire = false;
 
-            if (lowerBodyState != LowerBodyState.STEP)
-                ground_boost_now = false; // ステップから他の状態遷移でクリアしてないので、滑り撃ち処理の判定のためにここでクリア
-
-            if (lowerBodyState == LowerBodyState.AIR || lowerBodyState == LowerBodyState.DASH || lowerBodyState == LowerBodyState.AIRROTATE)
+            if (lowerBodyState == LowerBodyState.AIR || lowerBodyState == LowerBodyState.AIRDASH || lowerBodyState == LowerBodyState.AIRROTATE)
             {
                 lowerBodyState = LowerBodyState.AIRHEAVYFIRE;
             }
@@ -6452,9 +6448,6 @@ public class RobotController : Pausable
         {
             upperBodyState = UpperBodyState.FIRE;
 
-            if (lowerBodyState != LowerBodyState.STEP)
-                ground_boost_now = false; // ステップから他の状態遷移でクリアしてないので、滑り撃ち処理の判定のためにここでクリア
-
             if (twohanded)
             {
                 if(rightWeapon.dualwielded)
@@ -6472,9 +6465,9 @@ public class RobotController : Pausable
                     animator.Play("Fire", 1, 0.0f);
             }
 
-            if (angle > firing_angle_effective() || (lowerBodyState == LowerBodyState.STEP && ground_boost_now))
+            if (angle > firing_angle_effective())
             {
-                if (lowerBodyState == LowerBodyState.AIR || lowerBodyState == LowerBodyState.DASH || lowerBodyState == LowerBodyState.AIRROTATE)
+                if (lowerBodyState == LowerBodyState.AIR || lowerBodyState == LowerBodyState.AIRDASH || lowerBodyState == LowerBodyState.AIRROTATE)
                 {
                     lowerBodyState = LowerBodyState.AIRFIRE;
                     _animator.CrossFadeInFixedTime(_animIDAir, 0.5f, 0);
@@ -6544,11 +6537,8 @@ public class RobotController : Pausable
             if (_input.subfire)
             {
                 //_input.subfire = false;
-
-                if (lowerBodyState != LowerBodyState.STEP)
-                    ground_boost_now = false; // ステップから他の状態遷移でクリアしてないので、滑り撃ち処理の判定のためにここでクリア
-
-                if (lowerBodyState == LowerBodyState.AIR || lowerBodyState == LowerBodyState.DASH || lowerBodyState == LowerBodyState.AIRROTATE)
+  
+                if (lowerBodyState == LowerBodyState.AIR || lowerBodyState == LowerBodyState.AIRDASH || lowerBodyState == LowerBodyState.AIRROTATE)
                 {
                     lowerBodyState = LowerBodyState.AIRSUBFIRE;
                 }
@@ -6624,7 +6614,7 @@ public class RobotController : Pausable
 
                 if (degree < robotParameter.RotateSpeed && degree > -robotParameter.RotateSpeed)
                 {
-                    lowerBodyState = LowerBodyState.DASH;
+                    lowerBodyState = LowerBodyState.AIRDASH;
                     _animator.CrossFadeInFixedTime(_animIDDash, 0.25f, 0);
                     event_dashed = false;
 
@@ -6889,9 +6879,6 @@ public class RobotController : Pausable
                 {
                     if (rightWeapon.heavy)
                     {
-                        if (lowerBodyState != LowerBodyState.STEP && lowerBodyState != LowerBodyState.HEAVYFIRE)
-                            ground_boost_now = false; // ステップから他の状態遷移でクリアしてないので、滑り撃ち処理の判定のためにここでクリア
-
                         if (!Grounded)
                         {
                             lowerBodyState = LowerBodyState.AIRROLLINGHEAVYFIRE;
@@ -6932,9 +6919,6 @@ public class RobotController : Pausable
                     }
                     else
                     {
-                        if (lowerBodyState != LowerBodyState.STEP && lowerBodyState != LowerBodyState.FIRE)
-                            ground_boost_now = false; // ステップから他の状態遷移でクリアしてないので、滑り撃ち処理の判定のためにここでクリア
-
                         if (!Grounded)
                         {
                             lowerBodyState = LowerBodyState.AIRROLLINGFIRE;
@@ -7197,7 +7181,7 @@ public class RobotController : Pausable
                         transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
                     }
 
-                    if (lowerBodyState == LowerBodyState.STAND || lowerBodyState == LowerBodyState.WALK)
+                    if (lowerBodyState == LowerBodyState.STAND || lowerBodyState == LowerBodyState.WALK || lowerBodyState == LowerBodyState.GROUNDDASH || lowerBodyState == LowerBodyState.GROUNDROTATE)
                     {
                         if (voidshift)
                         {
@@ -7334,7 +7318,9 @@ public class RobotController : Pausable
 
         public float RotateSpeed = 0.2f;
         public float DashRotateSpeed = 0.05f;
-        public float AirDashRotateSpeed = 0.05f;
+        public float GroundDashRotateSpeed = 0.10f;
+        public float RotateBefAirDashSpeed = 0.05f;
+        public float RotateBefGroundDashSpeed = 0.05f;
         public float AirMoveSpeed = 1.0f;
         public float SpeedChangeRate = 10.0f;
         public float Gravity = -15.0f;
