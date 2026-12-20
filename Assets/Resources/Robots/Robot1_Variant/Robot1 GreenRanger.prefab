@@ -23,20 +23,20 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4323954572425022634}
+  serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.0029, y: -0.0039, z: 0.0081}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7305068978905694831}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1001 &2071987798919342163
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 2
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 31194833144952958, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
@@ -113,7 +113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2737446823111496146, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
       propertyPath: robotParameter.itemFlag
-      value: 528
+      value: 520
       objectReference: {fileID: 0}
     - target: {fileID: 2737446823111496146, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
       propertyPath: chestWeapon_anchor.Array.size
@@ -144,10 +144,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2300444248192990266, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
       insertIndex: 0
       addedObject: {fileID: 7305068978905694831}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
 --- !u!4 &229116465505490025 stripped
 Transform:
@@ -159,7 +161,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 2
+    serializedVersion: 3
     m_TransformParent: {fileID: 229116465505490025}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 255061630515b644281b97e33286cbd2, type: 3}
@@ -223,10 +225,12 @@ PrefabInstance:
       value: Attachment_Shoulder
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 255061630515b644281b97e33286cbd2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1803214083142961742}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 255061630515b644281b97e33286cbd2, type: 3}
 --- !u!4 &7305068978905694831 stripped
 Transform:
