@@ -4494,7 +4494,11 @@ public class RobotController : Pausable
                 case LowerBodyState.AIRROTATE:
                 case LowerBodyState.GROUNDROTATE:
                     {
-                        _verticalVelocity = 0.0f;
+                        if(lowerBodyState == LowerBodyState.AIRROTATE)
+                             _verticalVelocity = 0.0f;
+                        else
+                            JumpAndGravity();
+
                         _speed = 0.0f;
                         // normalise input direction
 
