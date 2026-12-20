@@ -344,7 +344,7 @@ MonoBehaviour:
   itemFlag: 0
   initial_direction: {x: 0, y: 0, z: 0, w: 0}
   hitEffect_prefab: {fileID: 8961267772553168207, guid: 0a161b559627a1b48a33fd294ac4d75c, type: 3}
-  homing_strength: 2.5
+  homing_strength: 2
   homing_limit: 75
   predict: 1
   meshRenderer: {fileID: 4183625972981328455}
