@@ -56,6 +56,10 @@ public class SolidRifle : Weapon
         get { return _twohanded; }
     }
 
+    [SerializeField] float _limit_range_max = float.MaxValue;
+
+    override public float limit_range_max => _limit_range_max;
+
     public override int energy
     {
         set

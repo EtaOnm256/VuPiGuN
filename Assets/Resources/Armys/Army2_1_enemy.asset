@@ -23,7 +23,7 @@ MonoBehaviour:
     loop: 0
     burst: 0
     boss: 0
-  - variant: {fileID: 1721552399784020631, guid: c6e163194eeb75c4fa52cc27bf4971db, type: 3}
+  - variant: {fileID: 1721552399784020631, guid: d0fdccd71066c0546a0edcc552614769, type: 3}
     squadCount: 2
     loop: 0
     burst: 0
@@ -38,9 +38,10 @@ MonoBehaviour:
     loop: 1
     burst: 0
     boss: 0
-  - variant: {fileID: 1721552399784020631, guid: c6e163194eeb75c4fa52cc27bf4971db, type: 3}
+  - variant: {fileID: 1721552399784020631, guid: cfa37cd278cf51349aa3a8bd7e02cf42, type: 3}
     squadCount: 2
     loop: 0
     burst: 0
     boss: 0
+  groups: []
   power: 900

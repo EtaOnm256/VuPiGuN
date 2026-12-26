@@ -171,3 +171,4 @@ MonoBehaviour:
   _firing_multiplier: 1.3
   _aiming_angle_speed: 1.5
   _twohanded: 0
+  _limit_range_max: 30

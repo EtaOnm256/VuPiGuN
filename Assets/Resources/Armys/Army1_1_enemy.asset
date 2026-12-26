@@ -22,7 +22,14 @@ MonoBehaviour:
     reinforce_count: 0
     boss: 0
   - variant: {fileID: 1721552399784020631, guid: c6e163194eeb75c4fa52cc27bf4971db, type: 3}
-    count: 2
+    count: 1
+    condition:
+      type: 0
+      param: 0
+    reinforce_count: 0
+    boss: 0
+  - variant: {fileID: 1721552399784020631, guid: d0fdccd71066c0546a0edcc552614769, type: 3}
+    count: 1
     condition:
       type: 0
       param: 0
