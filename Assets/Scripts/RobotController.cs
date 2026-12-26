@@ -174,6 +174,8 @@ public class RobotController : Pausable
     private int _animIDRollingFire4_Right;
     private int _animIDRollingFire5_Left;
     private int _animIDRollingFire5_Right;
+    private int _animIDRollingFire6_Left;
+    private int _animIDRollingFire6_Right;
 
     private int _animIDSnipeFire;
     private int _animIDSnipeFire2;
@@ -2174,6 +2176,8 @@ public class RobotController : Pausable
         _animIDRollingFire4_Right = Animator.StringToHash("RollingFire4_Right");
         _animIDRollingFire5_Left = Animator.StringToHash("RollingFire5_Left");
         _animIDRollingFire5_Right = Animator.StringToHash("RollingFire5_Right");
+        _animIDRollingFire6_Left = Animator.StringToHash("RollingFire6_Left");
+        _animIDRollingFire6_Right = Animator.StringToHash("RollingFire6_Right");
 
         _animIDSnipeFire = Animator.StringToHash("SnipeFire");
         _animIDSnipeFire2 = Animator.StringToHash("SnipeFire2");
@@ -6964,6 +6968,11 @@ public class RobotController : Pausable
                                 animator.Play(_animIDRollingFire5_Left, 0, 0.0f);
                                 animator.Play("Fire8", 2, 0.0f);
                             }
+                            else if (rightWeapon != null && rightWeapon.twohanded)
+                            {
+                                animator.Play(_animIDRollingFire6_Left, 0, 0.0f);
+                                animator.Play("Fire2", 2, 0.0f);
+                            }
                             else
                                 animator.Play(_animIDRollingFire_Left, 0, 0.0f);
                         }
@@ -6985,6 +6994,11 @@ public class RobotController : Pausable
                             {
                                 animator.Play(_animIDRollingFire5_Right, 0, 0.0f);
                                 animator.Play("Fire8", 2, 0.0f);
+                            }
+                            else if (rightWeapon != null && rightWeapon.twohanded)
+                            {
+                                animator.Play(_animIDRollingFire6_Right, 0, 0.0f);
+                                animator.Play("Fire2", 2, 0.0f);
                             }
                             else
                                 animator.Play(_animIDRollingFire_Right, 0, 0.0f);
