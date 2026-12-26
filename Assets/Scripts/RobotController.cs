@@ -388,6 +388,7 @@ public class RobotController : Pausable
     public Vector3 virtual_targeting_position_forUI;
 
     public bool fire_done = false;
+    public bool rollingfire_first_fire_done = false;
     public int fire_followthrough = 0;
     public bool rollingfire_followthrough = false;
     public bool quickdraw_followthrough = false;
@@ -2713,7 +2714,7 @@ public class RobotController : Pausable
         bool shoulderWeapon_trigger_thisframe = false;
 
         bool current_aiming = false;
-        bool tracking_current = false;
+        bool continuing_tracking = false;
 
         bool miragecloud_invalid = false;
         bool massillusion_invalid = false;
@@ -2783,6 +2784,7 @@ public class RobotController : Pausable
                         if (upperBodyState == UpperBodyState.ROLLINGFIRE)
                         {
                             shoot = event_rollingfired || event_fired;
+                            rollingfire_first_fire_done = event_rollingfired;
                         }
                         else
                         {
@@ -2943,7 +2945,7 @@ public class RobotController : Pausable
                     aiming_begin_aiming_factor_current = rightWeapon.aiming_begin_aiming_factor;
                     aiming_angle_speed_current = rightWeapon.aiming_angle_speed;
                     current_aiming = true;
-                    tracking_current = rightWeapon.tracking;
+                    continuing_tracking = rightWeapon.tracking;
                 }
                 break;
             case UpperBodyState.SUBFIRE:
@@ -3056,7 +3058,7 @@ public class RobotController : Pausable
                     aiming_begin_aiming_factor_current = shoulderWeapon.aiming_begin_aiming_factor;
                     aiming_angle_speed_current = shoulderWeapon.aiming_angle_speed;
                     current_aiming = true;
-                    tracking_current = shoulderWeapon.tracking;
+                    continuing_tracking = shoulderWeapon.tracking;
                 }
                 break;
             case UpperBodyState.HEAVYFIRE:
@@ -3072,6 +3074,7 @@ public class RobotController : Pausable
                         if (upperBodyState == UpperBodyState.ROLLINGHEAVYFIRE)
                         {
                             shoot = event_rollingfired || event_heavyfired;
+                            rollingfire_first_fire_done = event_rollingfired;
                         }
                         else
                         {
@@ -3261,7 +3264,7 @@ public class RobotController : Pausable
                     aiming_begin_aiming_factor_current = rightWeapon.aiming_begin_aiming_factor;
                     aiming_angle_speed_current = rightWeapon.aiming_angle_speed;
                     current_aiming = true;
-                    tracking_current = rightWeapon.tracking;
+                    continuing_tracking = rightWeapon.tracking;
                 }
                 break;
             case UpperBodyState.STAND:
@@ -3426,7 +3429,14 @@ public class RobotController : Pausable
                 uIController_Overlay.aiming = current_aiming;
 
 
-            if (!fire_done || tracking_current)
+            bool before_first_fire = false;
+
+            if (upperBodyState == UpperBodyState.ROLLINGFIRE || upperBodyState == UpperBodyState.ROLLINGHEAVYFIRE)
+                before_first_fire = !rollingfire_first_fire_done;
+            else
+                before_first_fire = !fire_done;
+
+            if (before_first_fire || continuing_tracking)
             {
                 Weapon using_weapon = null;
 
@@ -6918,6 +6928,7 @@ public class RobotController : Pausable
                         rightWeapon.ResetCycle();
                         fire_dispatch_triggerhold = fire_dispatch_triggerhold_max;
                         fire_done = false;
+                        rollingfire_first_fire_done = false;
                         backblast_processed = true;
                         start = true;
                     }
@@ -6991,6 +7002,7 @@ public class RobotController : Pausable
                         event_fired = false;
                         event_rollingfired = false;
                         fire_done = false;
+                        rollingfire_first_fire_done = false;
                         rightWeapon.ResetCycle();
                         fire_dispatch_triggerhold = fire_dispatch_triggerhold_max;
 
