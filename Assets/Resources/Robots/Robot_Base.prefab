@@ -3476,7 +3476,7 @@ MonoBehaviour:
     JumpSpeed: 1
     RotateSpeed: 4
     DashRotateSpeed: 1
-    GroundDashRotateSpeed: 2
+    GroundDashRotateSpeed: 2.5
     RotateBefAirDashSpeed: 10
     RotateBefGroundDashSpeed: 15
     AirMoveSpeed: 8
