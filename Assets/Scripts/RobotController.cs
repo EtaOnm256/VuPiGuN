@@ -1152,7 +1152,7 @@ public class RobotController : Pausable
         if (robotParameter.itemFlag.HasFlag(ItemFlag.FlightUnit))
         {
             robotParameter.AirMoveSpeed = robotParameter.AirMoveSpeed * 2;
-            robotParameter.AscendingAccelerate = robotParameter.AscendingAccelerate * 1.5f;
+            robotParameter.AscendingAccelerate = robotParameter.AscendingAccelerate * 2.0f;
         }
 
         if(is_player)
@@ -3849,7 +3849,7 @@ public class RobotController : Pausable
                             else if (lowerBodyState == LowerBodyState.AIRDASH)
                                 targetSpeed = robotParameter.AirDashSpeed;
                             else if (lowerBodyState == LowerBodyState.GROUNDDASH)
-                                targetSpeed = robotParameter.StepSpeed;
+                                targetSpeed = robotParameter.GroundDashSpeed;
                             else
                                 targetSpeed = robotParameter.MoveSpeed;
 
@@ -7327,6 +7327,7 @@ public class RobotController : Pausable
         public float MoveSpeed = 2.0f;
         public float StepSpeed = 5.335f;
         public float AirDashSpeed = 5.335f;
+        public float GroundDashSpeed = 5.335f;
         public int StepLimit = 30;
         public float GroundSpeed = 1.0f;
         public float StepGroundSpeed = 1.0f;

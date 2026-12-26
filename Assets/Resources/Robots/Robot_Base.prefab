@@ -3416,6 +3416,7 @@ MonoBehaviour:
   virtual_targeting_position_forBody: {x: 0, y: 0, z: 0}
   virtual_targeting_position_forUI: {x: 0, y: 0, z: 0}
   fire_done: 0
+  rollingfire_first_fire_done: 0
   fire_followthrough: 0
   rollingfire_followthrough: 0
   quickdraw_followthrough: 0
@@ -3468,6 +3469,7 @@ MonoBehaviour:
     MoveSpeed: 15
     StepSpeed: 30
     AirDashSpeed: 30
+    GroundDashSpeed: 30
     StepLimit: 30
     GroundSpeed: 1
     StepGroundSpeed: 1

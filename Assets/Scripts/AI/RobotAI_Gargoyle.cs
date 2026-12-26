@@ -308,7 +308,7 @@ public class RobotAI_Gargoyle : RobotAI_Base
                                                 || robotController._verticalVelocity < -robotController.robotParameter.AscendingVelocity * 3 / 4)
                                                 && ((robotController.upperBodyState != RobotController.UpperBodyState.FIRE && robotController.upperBodyState != RobotController.UpperBodyState.SUBFIRE)
                                                       || robotController.robotParameter.itemFlag.HasFlag(RobotController.ItemFlag.NextDrive)
-                                                      ))
+                                                      ) && robotController.boost >= robotController.robotParameter.Boost_Max * 2 / 4)
                                         {
                                             state = State.Dash;
                                             moveDirChangeTimer = 0;
@@ -393,7 +393,7 @@ public class RobotAI_Gargoyle : RobotAI_Base
                                 {
                                     state = State.Decend;
                                 }
-                                else if (floorhit.distance < 15.0f)
+                                else if (floorhit.distance < 20.0f)
                                 {
                                     state = State.Floating;
                                 }
