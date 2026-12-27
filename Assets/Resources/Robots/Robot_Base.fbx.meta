@@ -2924,7 +2924,7 @@ ModelImporter:
       takeName: Armature|SlideSlashSeed_0
       internalID: 0
       firstFrame: 0
-      lastFrame: 20
+      lastFrame: 26
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -2944,14 +2944,14 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.13905984
+      - time: 0.19532993
         functionName: OnSlashBegin
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.65791136
+      - time: 0.784921
         functionName: OnAcceptNextSlash
         data: 
         objectReferenceParameter: {instanceID: 0}
