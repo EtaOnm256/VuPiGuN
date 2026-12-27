@@ -326,7 +326,14 @@ public class IntermissionButton : MonoBehaviour
         if (gameState.destination == GameState.Destination.Reward)
         {
             if (selectedItem is ShopItemWeapon)
-                gameState.inventryWeapons.Add(selectedItem as ShopItemWeapon);
+            {
+                ShopItemWeapon shopItemWeapon = selectedItem as ShopItemWeapon;
+
+                if (shopItemWeapon.prefabname != null)
+                    gameState.inventryWeapons.Add(shopItemWeapon);
+                else
+                    gameState.gold += shopItemWeapon.price;
+            }
             else
             {
                 ShopItemParts selectedParts = selectedItem as ShopItemParts;
@@ -439,7 +446,7 @@ public class IntermissionButton : MonoBehaviour
             shopText.text = "戦利品獲得";
             toShopText.text = "戻る";
             buyOrEquippedButtonText_Shop.text = "確定";
-            goldLabel.enabled = false;
+            //goldLabel.enabled = false;
 
             gameState.shopWeapons.Clear();
             gameState.shopParts.Clear();
@@ -448,6 +455,9 @@ public class IntermissionButton : MonoBehaviour
             int[] count_TierMap_parts;
 
             // 一旦ハードコーディング
+
+            int price_resource = 1000;
+            string name_resource = "物資回収";
 
             if (gameState.progressStage < 4) // ステージ1終了時に2、3終了時に4
             {
@@ -458,6 +468,8 @@ public class IntermissionButton : MonoBehaviour
             {
                 count_TierMap_weapon = new int[3] { 0, 1, 0 };
                 count_TierMap_parts = new int[3] { 0, 2, 0 };
+                price_resource = 2000;
+                name_resource = "希少物資回収";
             }
             else if(gameState.progressStage < 7)
             {
@@ -468,6 +480,8 @@ public class IntermissionButton : MonoBehaviour
             {
                 count_TierMap_weapon = new int[3] { 0, 3, 0 };
                 count_TierMap_parts = new int[3] { 0, 4, 0 };
+                price_resource = 2000;
+                name_resource = "希少物資回収";
             }
             else if (gameState.progressStage < 10)
             {
@@ -478,6 +492,8 @@ public class IntermissionButton : MonoBehaviour
             {
                 count_TierMap_weapon = new int[3] { 3, 2, 1 };
                 count_TierMap_parts = new int[3] { 3, 2, 1 };
+                price_resource = 2000;
+                name_resource = "希少物資回収";
             }
             else
             {
@@ -493,6 +509,8 @@ public class IntermissionButton : MonoBehaviour
                 LotteryItem_OneGroup<ShopItemWeapon>(shopItemWeapons, gameState.shopWeapons, tier, count_ThisTier_weapon, gameState.inventryWeapons);
                 LotteryItem_OneGroup<ShopItemParts>(shopItemParts, gameState.shopParts, tier, count_ThisTier_parts, gameState.inventryParts);
             }
+
+            gameState.shopWeapons.Add(new ShopItemWeapon { description = $"資金${price_resource}を獲得する。", name = name_resource, prefabname = null, price = price_resource, tier = 1, type = ShopItemWeapon.Type.Main });
         }
         else
         {
@@ -552,9 +570,9 @@ public class IntermissionButton : MonoBehaviour
                 AddItemToShopPanel(partsListPanel, gameState.shopParts[i]);
         }
 
-        if(gameState.destination == GameState.Destination.Reward)
-            goldText.text = "";
-        else
+        //if(gameState.destination == GameState.Destination.Reward)
+        //    goldText.text = "";
+        //else
             goldText.text = $"${gameState.gold.ToString()}";
     }
        
