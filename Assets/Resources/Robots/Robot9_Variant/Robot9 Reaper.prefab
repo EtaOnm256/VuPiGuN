@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 803051568401146564, guid: f63af81bd41201946ad03f7d93584239, type: 3}
       propertyPath: m_Name
-      value: Robot9 Noir
+      value: Robot9 Reaper
       objectReference: {fileID: 0}
     - target: {fileID: 2622409668980254924, guid: f63af81bd41201946ad03f7d93584239, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -62,6 +62,10 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 28f8d96d373434246926d54af11c15e4, type: 2}
     - target: {fileID: 2737446823111496146, guid: f63af81bd41201946ad03f7d93584239, type: 3}
       propertyPath: robotParameter.Cost
+      value: 650
+      objectReference: {fileID: 0}
+    - target: {fileID: 2737446823111496146, guid: f63af81bd41201946ad03f7d93584239, type: 3}
+      propertyPath: robotParameter.Fame
       value: 650
       objectReference: {fileID: 0}
     - target: {fileID: 2737446823111496146, guid: f63af81bd41201946ad03f7d93584239, type: 3}

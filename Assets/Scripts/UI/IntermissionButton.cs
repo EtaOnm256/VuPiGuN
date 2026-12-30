@@ -32,7 +32,7 @@ public class IntermissionButton : MonoBehaviour
     [SerializeField] TextMeshProUGUI shopText;
     [SerializeField] TextMeshProUGUI toShopText;
     [SerializeField] TextMeshProUGUI buyOrEquippedButtonText_Shop;
-    [SerializeField] TextMeshProUGUI goldLabel;
+
     public interface ShopItem
     {
         public string name { get; set; }
@@ -135,6 +135,7 @@ public class IntermissionButton : MonoBehaviour
     List<(GameObject, ShopItem)> inventryItemPanel = new List<(GameObject, ShopItem)>();
 
     [SerializeField] TextMeshProUGUI goldText;
+    [SerializeField] TextMeshProUGUI fameText;
 
     bool finished = false;
 
@@ -446,7 +447,6 @@ public class IntermissionButton : MonoBehaviour
             shopText.text = "êÌóòïiälìæ";
             toShopText.text = "ñﬂÇÈ";
             buyOrEquippedButtonText_Shop.text = "ämíË";
-            //goldLabel.enabled = false;
 
             gameState.shopWeapons.Clear();
             gameState.shopParts.Clear();
@@ -574,6 +574,8 @@ public class IntermissionButton : MonoBehaviour
         //    goldText.text = "";
         //else
             goldText.text = $"${gameState.gold.ToString()}";
+
+        fameText.text = $"{gameState.fame.ToString()}";
     }
        
     void SwitchToShop()

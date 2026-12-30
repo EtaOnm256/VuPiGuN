@@ -7333,6 +7333,7 @@ public class RobotController : Pausable
         public ItemFlag itemFlag = 0;
 
         public int Cost = 100;
+        public int Fame = 0;
         public int MaxHP = 500;
         public int Boost_Max = 200;
         public int BoostRegenDelay = 15;

@@ -108,6 +108,10 @@ PrefabInstance:
       value: 440
       objectReference: {fileID: 0}
     - target: {fileID: 2737446823111496146, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
+      propertyPath: robotParameter.Fame
+      value: 440
+      objectReference: {fileID: 0}
+    - target: {fileID: 2737446823111496146, guid: 307a06308a705b4449af994e8235fa6d, type: 3}
       propertyPath: robotParameter.MaxHP
       value: 900
       objectReference: {fileID: 0}

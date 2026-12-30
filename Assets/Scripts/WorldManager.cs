@@ -124,6 +124,7 @@ public class WorldManager : MonoBehaviour
     public bool victory = false;
 
     public int player_dealeddamage = 0;
+    public int player_acebonus = 0;
 
     public int finish_timer = 0;
 
@@ -921,15 +922,18 @@ public class WorldManager : MonoBehaviour
                     if (!canvasControl.ResultCanvas.gameObject.activeSelf)
                     {
                         canvasControl.resultCanvas.power = teams[0].power;
-                        canvasControl.resultCanvas.dealeddamage = player_dealeddamage;
                         canvasControl.resultCanvas.result_gold = victory ? (gameState.progressStage-1) * 100+500 : gameState.progressStage*1000;
                         canvasControl.resultCanvas.power_gold = teams[0].power;
-                        canvasControl.resultCanvas.dealeddamage_gold = player_dealeddamage/8;
-
+                        canvasControl.resultCanvas.dealeddamage_gold = canvasControl.resultCanvas.dealeddamage/ 8;
+                        
                         gameState.gold += canvasControl.resultCanvas.result_gold+canvasControl.resultCanvas.power_gold + canvasControl.resultCanvas.dealeddamage_gold;
-
                         canvasControl.resultCanvas.currentgold = gameState.gold;
 
+                        canvasControl.resultCanvas.result_fame = victory ? 500 : -1000;
+                        canvasControl.resultCanvas.dealeddamage_fame = canvasControl.resultCanvas.dealeddamage/8;
+   
+                        gameState.fame += canvasControl.resultCanvas.result_fame + canvasControl.resultCanvas.dealeddamage_fame + canvasControl.resultCanvas.acebonus;
+                        canvasControl.resultCanvas.currentfame = gameState.fame;
 
                         canvasControl.resultCanvas.victory = victory;
                         canvasControl.ResultCanvas.gameObject.SetActive(true);
@@ -1086,6 +1090,12 @@ public class WorldManager : MonoBehaviour
             else
                 robotController.team.power = System.Math.Max(0, robotController.team.power - robotController.robotParameter.Cost);
 
+            if(dealer && dealer.is_player)
+            {
+                player_acebonus += robotController.robotParameter.Fame;
+            }
+
+
             if (robotController.team.power <= 0)
             {
                 finished = true;
@@ -1094,6 +1104,7 @@ public class WorldManager : MonoBehaviour
                 finish_dealer = dealer;
                 // Œˆ’…‚ª‚Â‚¢‚½Œã‚Ì“®‚«‚ÅWŒv‚É‰e‹¿‚ªo‚È‚¢‚æ‚¤‚É
                 canvasControl.resultCanvas.dealeddamage = player_dealeddamage;
+                canvasControl.resultCanvas.acebonus = player_acebonus;
                 finish_dir = dir;
 
                 victory = robotController.team != teams[0];

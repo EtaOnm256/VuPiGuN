@@ -14,6 +14,13 @@ public class ResultCanvas : MonoBehaviour
     [SerializeField] TextMeshProUGUI summaryValue;
     [SerializeField] TextMeshProUGUI summaryGold;
     [SerializeField] RectTransform summaryGoldRectTm;
+
+    [SerializeField] TextMeshProUGUI summaryFameLabel;
+    [SerializeField] RectTransform summaryFameLabelRectTm;
+    [SerializeField] TextMeshProUGUI summaryFameValue;
+    [SerializeField] TextMeshProUGUI summaryFameGold;
+    [SerializeField] RectTransform summaryFameRectTm;
+
     [SerializeField] Image background;
     [SerializeField] GameState gameState;
     [SerializeField] Image blackout;
@@ -25,12 +32,17 @@ public class ResultCanvas : MonoBehaviour
 
     public int power;
     public int dealeddamage;
+    public int acebonus;
 
     public int result_gold;
     public int power_gold;
     public int dealeddamage_gold;
 
     public int currentgold;
+
+    public int result_fame;
+    public int dealeddamage_fame;
+    public int currentfame;
 
     bool finished = false;
 
@@ -50,6 +62,11 @@ public class ResultCanvas : MonoBehaviour
             summaryValue.text = "勝利"+"\n" + power.ToString() + "\n" + dealeddamage.ToString() + "\n \n \n ";
             summaryGold.text = "$" + result_gold.ToString() + "\n" + "$" + power_gold.ToString() + "\n" + "$" + dealeddamage_gold.ToString() + "\n" + "$" + (result_gold + power_gold + dealeddamage_gold).ToString() + "\n" + "\n " + "$" + currentgold;
 
+            //summaryFameLabel.text = "作戦結果" + "\n" + "残戦力" + "\n" + "与ダメージ" + "\n" + "獲得資金" + "\n \n" + "合計資金";
+            //summaryFameValue.text = 
+            summaryFameGold.text = result_fame + "\n" + dealeddamage_fame.ToString() + "\n" + acebonus.ToString() + "\n" + (result_fame + acebonus + dealeddamage_fame).ToString() + "\n \n "+ currentfame.ToString();
+
+
             bigResultText.text = resultText.text = "作戦成功";
             background.color = new Color(1.0f, 1.0f, 1.0f, 0.125f);
             sumLineObject.SetActive(true);
@@ -62,6 +79,8 @@ public class ResultCanvas : MonoBehaviour
             summaryLabel.text = "作戦結果" + "\n" + "残戦力" + "\n" + "与ダメージ" + "\n" + "獲得資金" + "\n \n" + "合計資金";
             summaryValue.text = "敗北" + "\n" + power.ToString() + "\n" + dealeddamage.ToString() + "\n \n \n ";
             summaryGold.text = "$" + result_gold.ToString() + "\n" + "$" + power_gold.ToString() + "\n" + "$" + dealeddamage_gold.ToString() + "\n" + "$" + (result_gold + power_gold + dealeddamage_gold).ToString() + "\n" + "\n " + "$" + currentgold;
+
+            summaryFameGold.text = result_fame + "\n" + dealeddamage_fame.ToString() + "\n" + acebonus.ToString() + "\n" + (result_fame + acebonus + dealeddamage_fame).ToString() + "\n \n " + currentfame.ToString();
 
             summaryLabelRectTm.sizeDelta = new Vector2(400, summaryLabelRectTm.sizeDelta.y);
             summaryGoldRectTm.sizeDelta = new Vector2(400, summaryLabelRectTm.sizeDelta.y);

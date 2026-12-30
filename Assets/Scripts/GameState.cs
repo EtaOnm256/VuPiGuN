@@ -1,7 +1,8 @@
-using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEngine;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 [CreateAssetMenu]
 public class GameState : ScriptableObject
 {
@@ -54,6 +55,7 @@ public class GameState : ScriptableObject
     public SubDestination_Intermission subDestination_Intermission = SubDestination_Intermission.FromWorldMap;
 
     public int gold = 2000;
+    public int fame = 0;
     public List<IntermissionButton.ShopItemWeapon> inventryWeapons = new List<IntermissionButton.ShopItemWeapon>();
     public List<IntermissionButton.ShopItemParts> inventryParts = new List<IntermissionButton.ShopItemParts>();
     public string rightWeapon_name;
@@ -77,6 +79,7 @@ public class GameState : ScriptableObject
         destination = Destination.Intermission;
         subDestination_Intermission = GameState.SubDestination_Intermission.FromWorldMap;
         gold = 3000;
+        fame = 0;
         inventryWeapons.Clear();
         inventryParts.Clear();
         rightWeapon_name = "";

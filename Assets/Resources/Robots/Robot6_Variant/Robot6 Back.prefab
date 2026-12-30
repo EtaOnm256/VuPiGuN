@@ -102,7 +102,7 @@ PrefabInstance:
     - target: {fileID: 2737446823111496146, guid: 28f1e335b9e121c4db4372d220082a56, type: 3}
       propertyPath: robotParameter.subweapon_prefab
       value: 
-      objectReference: {fileID: 8659736691718161653, guid: 52fff7c7d08b2454fbd85d615b986e7f, type: 3}
+      objectReference: {fileID: 8659736691718161653, guid: 5c9277cb3b3721843a74fe313180e848, type: 3}
     - target: {fileID: 2737446823111496146, guid: 28f1e335b9e121c4db4372d220082a56, type: 3}
       propertyPath: chestWeapon_anchor.Array.data[0]
       value: 
