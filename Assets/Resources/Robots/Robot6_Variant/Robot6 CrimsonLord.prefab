@@ -69,6 +69,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 988c213f3f27c3949a40b89e871c3d5d, type: 2}
     - target: {fileID: 2737446823111496146, guid: 28f1e335b9e121c4db4372d220082a56, type: 3}
+      propertyPath: robotParameter.Cost
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 2737446823111496146, guid: 28f1e335b9e121c4db4372d220082a56, type: 3}
+      propertyPath: robotParameter.Fame
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 2737446823111496146, guid: 28f1e335b9e121c4db4372d220082a56, type: 3}
       propertyPath: robotParameter.name
       value: Robot6 CrimsonLord
       objectReference: {fileID: 0}
