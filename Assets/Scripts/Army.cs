@@ -52,3 +52,26 @@ public class Army : ScriptableObject
 
     public int power;  
 }
+
+[System.Serializable]
+public class UniqueUnit
+{
+    public GameObject variant;
+
+    [System.Serializable]
+    public class Condition
+    {
+        public enum Type
+        {
+            None,
+            FameMoreThanOrEqual,
+            StageLessThan
+        }
+
+        public Type type;
+        public float param;
+    }
+
+    public List<Condition> conditions;
+    public bool alive = true;
+}

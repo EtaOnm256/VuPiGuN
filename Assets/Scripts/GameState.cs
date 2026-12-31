@@ -71,6 +71,8 @@ public class GameState : ScriptableObject
     public Army army_enemy;
     public Army army_friend;
 
+    public List<UniqueUnit> uniqueUnits;
+
     [ContextMenu("Reset Journey")]
     public void Reset_Journey()
     {
@@ -89,6 +91,10 @@ public class GameState : ScriptableObject
         army_enemy = null;
         army_friend = null;
 
+        foreach (UniqueUnit uniqueUnit in uniqueUnits)
+        {
+            uniqueUnit.alive = true;
+        }
         MakeJourneyPlan();
     }
 

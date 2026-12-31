@@ -175,7 +175,49 @@ public class WorldManager : MonoBehaviour
             armyInstance_friend.army = DetermineFriendArmyFromSceneName();
 
         if (gameState.army_enemy != null)
-            armyInstance_enemy.army = gameState.army_enemy;
+        {
+            armyInstance_enemy.army = Instantiate(gameState.army_enemy);
+
+            foreach (UniqueUnit uniqueUnit in gameState.uniqueUnits)
+            {
+                if (!uniqueUnit.alive) continue;
+
+                bool notmet = false;
+
+                foreach (UniqueUnit.Condition condition in uniqueUnit.conditions)
+                {
+                    if (condition.type == UniqueUnit.Condition.Type.FameMoreThanOrEqual)
+                    {
+                        if (gameState.fame < condition.param)
+                        {
+                            notmet = true;
+                            break;
+                        }
+                    }
+                    else if(condition.type == UniqueUnit.Condition.Type.StageLessThan)
+                    {
+                        if (gameState.progressStage >= condition.param)
+                        {
+                            notmet = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!notmet)
+                {
+                    Army.UnitGroup unitGroup_unique = new Army.UnitGroup();
+                    unitGroup_unique.boss = true;
+                    unitGroup_unique.condition = new Army.UnitGroup.Condition();
+                    unitGroup_unique.condition.type = Army.UnitGroup.Condition.Type.PowerLessThan;
+                    unitGroup_unique.condition.param = armyInstance_enemy.army.power / 3;
+                    unitGroup_unique.reinforce_count = 1;
+                    unitGroup_unique.count = 1;
+                    unitGroup_unique.variant = uniqueUnit.variant;
+                    armyInstance_enemy.army.groups.Add(unitGroup_unique);
+                }
+            }
+        }
         else
             armyInstance_enemy.army = DetermineEnemyArmyFromSceneName();
 
@@ -929,7 +971,7 @@ public class WorldManager : MonoBehaviour
                         gameState.gold += canvasControl.resultCanvas.result_gold+canvasControl.resultCanvas.power_gold + canvasControl.resultCanvas.dealeddamage_gold;
                         canvasControl.resultCanvas.currentgold = gameState.gold;
 
-                        canvasControl.resultCanvas.result_fame = victory ? 500 : -1000;
+                        canvasControl.resultCanvas.result_fame = victory ? 500 : -1500;
                         canvasControl.resultCanvas.dealeddamage_fame = canvasControl.resultCanvas.dealeddamage/8;
    
                         gameState.fame += canvasControl.resultCanvas.result_fame + canvasControl.resultCanvas.dealeddamage_fame + canvasControl.resultCanvas.acebonus;
@@ -1095,6 +1137,14 @@ public class WorldManager : MonoBehaviour
                 player_acebonus += robotController.robotParameter.Fame;
             }
 
+            foreach(UniqueUnit uniqueUnit in gameState.uniqueUnits)
+            {
+               if(robotController.robotParameter.name != null && robotController.robotParameter.name!=""
+                    && robotController.robotParameter.name == uniqueUnit.variant.GetComponent<RobotController>().robotParameter.name)
+               {
+                    uniqueUnit.alive = false;
+               }
+            }
 
             if (robotController.team.power <= 0)
             {
@@ -1329,6 +1379,8 @@ public class WorldManager : MonoBehaviour
     }
     Army DetermineEnemyArmyFromSceneName()
     {
+        Debug.Log("Using Default Army");
+
         String stageName = SceneManager.GetActiveScene().name;
         String armyName;
         SkySwitcher skySwitcher = GetComponent<SkySwitcher>();

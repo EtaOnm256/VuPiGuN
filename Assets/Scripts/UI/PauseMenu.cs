@@ -13,6 +13,7 @@ public class PauseMenu : MonoBehaviour
 
     [SerializeField] bool testingroom = false;
     [SerializeField] bool ending = false;
+    [SerializeField] TMPro.TextMeshProUGUI fameText;
 
     bool finished = false;
     private void OnEnable()
@@ -26,6 +27,7 @@ public class PauseMenu : MonoBehaviour
         else
         {
             exitButtonText.text = "タイトルに戻る";
+            fameText.text = "最終戦功:"+gameState.fame.ToString();
         }
     }
 

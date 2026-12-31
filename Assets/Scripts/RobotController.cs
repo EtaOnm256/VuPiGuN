@@ -7332,6 +7332,7 @@ public class RobotController : Pausable
         public bool dualwield_lightweapon = false;
         public ItemFlag itemFlag = 0;
 
+        public String name = null;
         public int Cost = 100;
         public int Fame = 0;
         public int MaxHP = 500;

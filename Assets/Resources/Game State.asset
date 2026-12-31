@@ -76,3 +76,30 @@ MonoBehaviour:
   - itemFlag: 8
   army_enemy: {fileID: 0}
   army_friend: {fileID: 0}
+  uniqueUnits:
+  - variant: {fileID: 2025982511747938697, guid: c608e164eed85f44cb1f99ce1f33e93a, type: 3}
+    conditions:
+    - type: 1
+      param: 1800
+    - type: 2
+      param: 4
+    alive: 1
+  - variant: {fileID: 1721552399784020631, guid: 035dacc1586a72f48b2c93c78a04aeeb, type: 3}
+    conditions:
+    - type: 1
+      param: 6000
+    - type: 2
+      param: 7
+    alive: 1
+  - variant: {fileID: 6331699288866075929, guid: d52b94df4f51d4044a80a695c82632c5, type: 3}
+    conditions:
+    - type: 1
+      param: 10000
+    - type: 2
+      param: 10
+    alive: 1
+  - variant: {fileID: 6538551618372168848, guid: 2642903e0ab1a5245ad4725c71d944df, type: 3}
+    conditions:
+    - type: 1
+      param: 11000
+    alive: 1
