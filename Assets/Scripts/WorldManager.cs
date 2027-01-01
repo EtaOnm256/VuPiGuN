@@ -964,17 +964,18 @@ public class WorldManager : MonoBehaviour
                     if (!canvasControl.ResultCanvas.gameObject.activeSelf)
                     {
                         canvasControl.resultCanvas.power = teams[0].power;
-                        canvasControl.resultCanvas.result_gold = victory ? (gameState.progressStage-1) * 100+500 : gameState.progressStage*1000;
+                        canvasControl.resultCanvas.result_gold = victory ? (gameState.progressStage-1) * 100+500 : gameState.progressStage*500;
                         canvasControl.resultCanvas.power_gold = teams[0].power;
                         canvasControl.resultCanvas.dealeddamage_gold = canvasControl.resultCanvas.dealeddamage/ 8;
                         
                         gameState.gold += canvasControl.resultCanvas.result_gold+canvasControl.resultCanvas.power_gold + canvasControl.resultCanvas.dealeddamage_gold;
                         canvasControl.resultCanvas.currentgold = gameState.gold;
 
-                        canvasControl.resultCanvas.result_fame = victory ? 500 : -1500;
-                        canvasControl.resultCanvas.dealeddamage_fame = canvasControl.resultCanvas.dealeddamage/8;
-   
-                        gameState.fame += canvasControl.resultCanvas.result_fame + canvasControl.resultCanvas.dealeddamage_fame + canvasControl.resultCanvas.acebonus;
+                        canvasControl.resultCanvas.result_fame = victory ? 500 : -1000;
+                        canvasControl.resultCanvas.dealeddamage_fame = victory ? canvasControl.resultCanvas.dealeddamage/8 : 0;
+                        canvasControl.resultCanvas.acebonus_fame = victory ? canvasControl.resultCanvas.acebonus : 0;
+
+                        gameState.fame += canvasControl.resultCanvas.result_fame + canvasControl.resultCanvas.dealeddamage_fame + canvasControl.resultCanvas.acebonus_fame;
                         canvasControl.resultCanvas.currentfame = gameState.fame;
 
                         canvasControl.resultCanvas.victory = victory;

@@ -42,6 +42,8 @@ public class ResultCanvas : MonoBehaviour
 
     public int result_fame;
     public int dealeddamage_fame;
+    public int acebonus_fame;
+
     public int currentfame;
 
     bool finished = false;
@@ -62,9 +64,9 @@ public class ResultCanvas : MonoBehaviour
             summaryValue.text = "勝利"+"\n" + power.ToString() + "\n" + dealeddamage.ToString() + "\n \n \n ";
             summaryGold.text = "$" + result_gold.ToString() + "\n" + "$" + power_gold.ToString() + "\n" + "$" + dealeddamage_gold.ToString() + "\n" + "$" + (result_gold + power_gold + dealeddamage_gold).ToString() + "\n" + "\n " + "$" + currentgold;
 
-            //summaryFameLabel.text = "作戦結果" + "\n" + "残戦力" + "\n" + "与ダメージ" + "\n" + "獲得資金" + "\n \n" + "合計資金";
+            summaryFameLabel.text = "作戦結果" + "\n" + "与ダメージ" + "\n" + "エース撃破" + "\n" + "戦功変動" + "\n \n" + "合計戦功";
             //summaryFameValue.text = 
-            summaryFameGold.text = result_fame + "\n" + dealeddamage_fame.ToString() + "\n" + acebonus.ToString() + "\n" + (result_fame + acebonus + dealeddamage_fame).ToString() + "\n \n "+ currentfame.ToString();
+            summaryFameGold.text = result_fame + "\n" + dealeddamage_fame.ToString() + "\n" + acebonus_fame.ToString() + "\n" + (result_fame + acebonus_fame + dealeddamage_fame).ToString() + "\n \n"+ currentfame.ToString();
 
 
             bigResultText.text = resultText.text = "作戦成功";
@@ -80,7 +82,11 @@ public class ResultCanvas : MonoBehaviour
             summaryValue.text = "敗北" + "\n" + power.ToString() + "\n" + dealeddamage.ToString() + "\n \n \n ";
             summaryGold.text = "$" + result_gold.ToString() + "\n" + "$" + power_gold.ToString() + "\n" + "$" + dealeddamage_gold.ToString() + "\n" + "$" + (result_gold + power_gold + dealeddamage_gold).ToString() + "\n" + "\n " + "$" + currentgold;
 
-            summaryFameGold.text = result_fame + "\n" + dealeddamage_fame.ToString() + "\n" + acebonus.ToString() + "\n" + (result_fame + acebonus + dealeddamage_fame).ToString() + "\n \n " + currentfame.ToString();
+            summaryFameLabel.text = "作戦結果" + "\n" + "戦功変動" + "\n \n" + "合計戦功";
+            //summaryFameValue.text = 
+            summaryFameGold.text = result_fame + "\n" + (result_fame + acebonus_fame + dealeddamage_fame).ToString() + "\n \n" + currentfame.ToString();
+
+
 
             summaryLabelRectTm.sizeDelta = new Vector2(400, summaryLabelRectTm.sizeDelta.y);
             summaryGoldRectTm.sizeDelta = new Vector2(400, summaryLabelRectTm.sizeDelta.y);
